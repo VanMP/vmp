@@ -137,7 +137,7 @@ export default function MethodsStrip({ lang = "pt" }: MethodsStripProps) {
       </div>
 
       {/* Scrolling Strip Container */}
-      <div className="border border-border-soft bg-frost py-2 rounded-xl shadow-[0_1px_3px_rgba(44,40,34,0.01)] marquee-container select-none text-[11px] md:text-xs font-medium tracking-wide text-txt-main font-sans">
+      <div tabIndex={0} className="border border-border-soft bg-frost py-2 rounded-xl shadow-[0_1px_3px_rgba(44,40,34,0.01)] marquee-container select-none text-[11px] md:text-xs font-medium tracking-wide text-txt-main font-sans">
         <div className="marquee-track marquee-track-methods flex items-center gap-12 pr-12">
           {items.map((method, idx) => (
             <span key={`${method}-${idx}`} className="flex-shrink-0 flex items-center gap-3.5">

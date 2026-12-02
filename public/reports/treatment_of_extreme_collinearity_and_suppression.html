@@ -7793,7 +7793,14 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
+<!-- End of mermaid configuration --><style>
+.translation-guide { font-size: 14px; line-height: 1.45; color: #333; margin: 0.65em 0; }
+@media (max-width: 767px) {
+  .jp-RenderedText pre { white-space: pre !important; overflow-x: auto; max-width: 100%; }
+  .translation-guide::after { content: " Scroll the output sideways to view the full rows."; }
+}
+</style>
+</head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1729db74">
@@ -7803,25 +7810,25 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Estudo-de-Caso:-Tratamento-de-Supress%C3%A3o-e-Colinearidade-Extrema-em-Modelos-Comportamentais">Case Study: Treatment of Statistical Suppression & Extreme Collinearity in Behavioral Models<a class="anchor-link" href="#Estudo-de-Caso:-Tratamento-de-Supress%C3%A3o-e-Colinearidade-Extrema-em-Modelos-Comportamentais">¶</a></h2><hr/>
-<p>Este exemplo se baseia no tratamento de um caso real com dados obtidos a partir de uma pesquisa de mercado sobre migração de marca. Os dados foram obtidos de coleta via painel com $N=500$ respondentes, estruturada sob o framework metodológico PPM (Push-Pull-Mooring). Para respeitar a confidencialidade dos dados e do cliente, os nomes das variáveis foram descaracterizados e a ponderação amostral adotada no estudo base foi descartada para este exemplo de portfólio.</p>
-<h3 id="1.-O-Framework-Te%C3%B3rico:-Push-Pull-Mooring-(PPM)">1. Theoretical Framework: Push-Pull-Mooring (PPM) Discrete Choice<a class="anchor-link" href="#1.-O-Framework-Te%C3%B3rico:-Push-Pull-Mooring-(PPM)">¶</a></h3><p>A migração de marca é estruturada sob o modelo comportamental de escolha discreta de <strong>Bansal et al. (2005)</strong>, particionado em três pilares fundamentais:</p>
+<p>This example is based on a real case using data from a market research study of brand switching. Data were collected from a panel of $N=500$ respondents under the Push-Pull-Mooring (PPM) framework. To protect data and client confidentiality, variable names were anonymized and the sample weights used in the original study were omitted for this portfolio example.</p>
+<h3 id="1.-O-Framework-Te%C3%B3rico:-Push-Pull-Mooring-(PPM)">1. Theoretical Framework: Push-Pull-Mooring (PPM) Discrete Choice<a class="anchor-link" href="#1.-O-Framework-Te%C3%B3rico:-Push-Pull-Mooring-(PPM)">¶</a></h3><p>Brand switching is framed using the discrete-choice behavioral model of <strong>Bansal et al. (2005)</strong>, divided into three main pillars:</p>
 <ul>
-<li><p><strong>Push (Dores / Fatores de Expulsão):</strong> Aversão, problemas de hardware, lentidão, suporte e frustrações acumuladas com o equipamento atual.</p>
+<li><p><strong>Push (pain points / factors driving customers away):</strong> Aversion, hardware problems, slow performance, support issues, and accumulated frustration with the current device.</p>
 </li>
-<li><p><strong>Pull (Atratividade da Concorrência):</strong> Apelo de design, ecossistema, inovação e percepção de superioridade das marcas concorrentes.</p>
+<li><p><strong>Pull (appeal of competing brands):</strong> Appeal of design, ecosystem, innovation, and perceived superiority of competing brands.</p>
 </li>
-<li><p><strong>Mooring (Amarras / Barreiras de Saída):</strong> Inércia psicológica, custo financeiro de transição, curva de aprendizado e dependência de periféricos.</p>
+<li><p><strong>Mooring (ties / barriers to switching):</strong> Psychological inertia, financial switching costs, the learning curve, and dependence on peripherals.</p>
 </li>
 </ul>
 <hr/>
 <h3 id="2.-O-Problema-Encontrado-Durante-a-An%C3%A1lise">2. The Econometric Pathologies Encountered<a class="anchor-link" href="#2.-O-Problema-Encontrado-Durante-a-An%C3%A1lise">¶</a></h3><p>Upon preparing the analytical base, extreme informational overlap across behavioral predictors triggered two major econometric failures:</p>
 <ol>
-<li><p><strong>O Colapso do Push:</strong> Quando o modelo hierárquico clássico adiciona a percepção de atratividade da concorrência (Pull), o efeito das dores do produto atual (Push) <strong>perde totalmente a significância estatística e inverte seu sinal</strong>, sugerindo erroneamente que ter defeitos no produto tornaria o cliente mais fiel à marca.</p>
+<li><p><strong>The collapse of Push:</strong> When the conventional hierarchical model adds perceived competitor appeal (Pull), the effect of pain points associated with the current product (Push) <strong>loses statistical significance and reverses sign</strong>, incorrectly suggesting that product defects would make the customer more loyal to the brand.</p>
 </li>
-<li><p><strong>O Paradoxo do VIF Baixo:</strong> O diagnóstico usual de colinearidade via <em>Variance Inflation Factor</em> encontra valores baixos ($\text{VIF} &lt; 2{,}1$), gerando a falsa premissa de que os preditores são ortogonais e descartando o Push prematuramente.</p>
+<li><p><strong>The low-VIF paradox:</strong> The usual collinearity diagnosis using <em>Variance Inflation Factor</em> finds low values ($\text{VIF} &lt; 2{,}1$), leading to the false assumption that the predictors are orthogonal and to Push being discarded prematurely.</p>
 </li>
 </ol>
-<p>Este notebook documenta o diagnóstico econométrico dessa patologia (Supressão Clássica) e aplica uma <strong>Análise de Importância Relativa via Decomposição de Shapley do $\text{Pseudo-}R^2$ de McFadden combinada à Regressão Logística Binária Hierárquica em Blocos Controlada por Covariáveis</strong> para resgatar a força explicativa real de cada dimensão.</p>
+<p>This notebook documents the econometric diagnosis of this issue (classical suppression) and applies <strong>relative importance analysis using a Shapley decomposition of McFadden’s $\text{Pseudo-}R^2$, combined with covariate-controlled block-hierarchical binary logistic regression</strong> to recover the explanatory contribution of each dimension.</p>
 </div>
 </div>
 </div>
@@ -7899,45 +7906,46 @@ a.anchor-link {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<p class="translation-guide">Output guide: analytical dataset, respondent and variable counts; binary outcome: loyal to current brand or vulnerable to switching. The summary table shows mean, standard deviation, minimum, median and maximum.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>=====================================================================================
-📦 BASE ANALÍTICA: 500 respondentes x 42 variáveis
+📦 ANALYTIC DATA : 500 respondents  x 42 variables
 =====================================================================================
-🎯 DESFECHO BINÁRIO (Y_estagio1):
-  • 0 = Fiel à Marca Atual:      147 (29.4%)
-  • 1 = Vulnerável a Mudar:      353 (70.6%)
-  • Total da Amostra:            500 (100.0%)
+🎯 BINARY OUTCOME   (Y_estagio1):
+  • 0 = Loyal to brand    :      147 (29.4%)
+  • 1 = Switch-vulnerable :      353 (70.6%)
+  • Sample total    :            500 (100.0%)
 
 =====================================================================================
-📊 MEDIDAS DE TENDÊNCIA CENTRAL E DISPERSÃO DAS VARIÁVEIS ANALÍTICAS
+📊 CENTRAL TENDENCY AND DISPERSION OF ANALYTICAL VARIABLES
 =====================================================================================
-        Bloco Analítico          Variável Média    DP  Mín Mediana  Máx
-   Controle Demográfico        idade_anos 37.68  9.42 27.0    33.0 60.5
-   Controle Demográfico       renda_nivel  2.32  0.95  1.0     2.5  4.0
-   Controle Demográfico tempo_posse_meses 29.09 20.93  3.0    18.0 72.0
-  Pilar Macro (Z-Score)     z_Push_Global  0.00  1.00 -1.1    -0.3  2.9
-  Pilar Macro (Z-Score)  z_Pull_Percepcao  0.00  1.00 -1.3     0.0  1.7
-  Pilar Macro (Z-Score)         z_Mooring  0.00  1.00 -1.2    -0.2  2.3
-       PUSH (Dores 1-5)      fator_push_A  2.81  1.41  1.0     3.0  5.0
-       PUSH (Dores 1-5)      fator_push_B  2.83  1.47  1.0     3.0  5.0
-       PUSH (Dores 1-5)      fator_push_C  2.17  1.35  1.0     2.0  5.0
-       PUSH (Dores 1-5)      fator_push_D  2.47  1.36  1.0     2.0  5.0
-       PUSH (Dores 1-5)      fator_push_E  2.58  1.46  1.0     2.0  5.0
-       PUSH (Dores 1-5)      fator_push_F  2.12  1.30  1.0     2.0  5.0
-       PUSH (Dores 1-5)      fator_push_G  1.94  1.27  1.0     1.0  5.0
-       PUSH (Dores 1-5)      fator_push_H  1.92  1.22  1.0     1.0  5.0
-       PUSH (Dores 1-5)      fator_push_I  1.94  1.20  1.0     1.0  5.0
-       PUSH (Dores 1-5)      fator_push_J  1.81  1.24  1.0     1.0  5.0
-       PUSH (Dores 1-5)      fator_push_K  2.02  1.22  1.0     1.5  5.0
-       PUSH (Dores 1-5)      fator_push_L  1.90  1.23  1.0     1.0  5.0
-     PULL (Atração 1-5)      fator_pull_A  2.99  1.49  1.0     3.0  5.0
-     PULL (Atração 1-5)      fator_pull_B  2.83  1.47  1.0     3.0  5.0
-     PULL (Atração 1-5)      fator_pull_C  2.55  1.46  1.0     3.0  5.0
-     PULL (Atração 1-5)      fator_pull_D  2.63  1.55  1.0     3.0  5.0
-MOORING (Barreiras 1-5)   fator_mooring_A  2.28  1.48  1.0     1.0  5.0
-MOORING (Barreiras 1-5)   fator_mooring_B  2.13  1.41  1.0     1.0  5.0
-MOORING (Barreiras 1-5)   fator_mooring_C  2.70  1.52  1.0     3.0  5.0
-MOORING (Barreiras 1-5)   fator_mooring_D  2.65  1.47  1.0     3.0  5.0
+        Analysis block           Variable Mean     DP  Min Median   Max
+   Demographic control         idade_anos 37.68  9.42 27.0    33.0 60.5
+   Demographic control        renda_nivel  2.32  0.95  1.0     2.5  4.0
+   Demographic control  tempo_posse_meses 29.09 20.93  3.0    18.0 72.0
+  Macro group (Z-Score)     z_Push_Global  0.00  1.00 -1.1    -0.3  2.9
+  Macro group (Z-Score)  z_Pull_Percepcao  0.00  1.00 -1.3     0.0  1.7
+  Macro group (Z-Score)         z_Mooring  0.00  1.00 -1.2    -0.2  2.3
+       PUSH (Pain  1-5)      fator_push_A  2.81  1.41  1.0     3.0  5.0
+       PUSH (Pain  1-5)      fator_push_B  2.83  1.47  1.0     3.0  5.0
+       PUSH (Pain  1-5)      fator_push_C  2.17  1.35  1.0     2.0  5.0
+       PUSH (Pain  1-5)      fator_push_D  2.47  1.36  1.0     2.0  5.0
+       PUSH (Pain  1-5)      fator_push_E  2.58  1.46  1.0     2.0  5.0
+       PUSH (Pain  1-5)      fator_push_F  2.12  1.30  1.0     2.0  5.0
+       PUSH (Pain  1-5)      fator_push_G  1.94  1.27  1.0     1.0  5.0
+       PUSH (Pain  1-5)      fator_push_H  1.92  1.22  1.0     1.0  5.0
+       PUSH (Pain  1-5)      fator_push_I  1.94  1.20  1.0     1.0  5.0
+       PUSH (Pain  1-5)      fator_push_J  1.81  1.24  1.0     1.0  5.0
+       PUSH (Pain  1-5)      fator_push_K  2.02  1.22  1.0     1.5  5.0
+       PUSH (Pain  1-5)      fator_push_L  1.90  1.23  1.0     1.0  5.0
+     PULL (Appeal  1-5)      fator_pull_A  2.99  1.49  1.0     3.0  5.0
+     PULL (Appeal  1-5)      fator_pull_B  2.83  1.47  1.0     3.0  5.0
+     PULL (Appeal  1-5)      fator_pull_C  2.55  1.46  1.0     3.0  5.0
+     PULL (Appeal  1-5)      fator_pull_D  2.63  1.55  1.0     3.0  5.0
+MOORING (Barriers  1-5)   fator_mooring_A  2.28  1.48  1.0     1.0  5.0
+MOORING (Barriers  1-5)   fator_mooring_B  2.13  1.41  1.0     1.0  5.0
+MOORING (Barriers  1-5)   fator_mooring_C  2.70  1.52  1.0     3.0  5.0
+MOORING (Barriers  1-5)   fator_mooring_D  2.65  1.47  1.0     3.0  5.0
 </pre>
 </div>
 </div>
@@ -8032,34 +8040,35 @@ MOORING (Barreiras 1-5)   fator_mooring_D  2.65  1.47  1.0     3.0  5.0
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<p class="translation-guide">Output guide: hierarchical model fit comparison and coefficients. Modelo = model; Preditor = predictor; Controles = controls; Completo = full model; IC = confidence interval.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>===============================================================================================
-📊 PASSO 1: COMPARAÇÃO DE AJUSTE DOS MODELOS HIERÁRQUICOS (N=500)
+📊 STEP  1: HIERARCHICAL MODEL FIT COMPARISON             (N=500)
 ===============================================================================================
-                                    Modelo  Log-Lik Nagelkerke R² McFadden R²  AUC-ROC   AIC
-                Modelo 1: PUSH + Controles  -292.62          5.7%        3.4%    0.624 595.2
-      Modelo 2: PUSH + MOORING + Controles  -275.64         14.7%        9.0%    0.700 563.3
-Modelo 3: PUSH + MOORING + PULL (Completo)  -245.34         29.3%       19.0%    0.788 504.7
+                                    Model   Log-Lik Nagelkerke R² McFadden R²  AUC-ROC   AIC
+                Model  1: PUSH + Controls   -292.62          5.7%        3.4%    0.624 595.2
+      Model  2: PUSH + MOORING + Controls   -275.64         14.7%        9.0%    0.700 563.3
+Model  3: PUSH + MOORING + PULL (Full    )  -245.34         29.3%       19.0%    0.788 504.7
 
 ===============================================================================================
-📈 PASSO 2: COEFICIENTES E ODDS RATIOS (EVIDÊNCIA DA SUPRESSÃO DO PUSH)
+📈 STEP  2: COEFFICIENTS AND ODDS RATIOS (PUSH SUPPRESSION EVIDENCE)
 ===============================================================================================
-                                    Modelo         Preditor   Beta    SE  p-valor Sig  Odds Ratio (OR)        IC 95%
-                Modelo 1: PUSH + Controles    z_Push_Global  0.288 0.110   0.0090  **             1.33 [1.07 - 1.65]
-                Modelo 1: PUSH + Controles          z_idade -0.276 0.118   0.0196   *             0.76 [0.60 - 0.96]
-                Modelo 1: PUSH + Controles          z_renda  0.115 0.121   0.3413  ns             1.12 [0.89 - 1.42]
-                Modelo 1: PUSH + Controles    z_tempo_posse  0.229 0.107   0.0320   *             1.26 [1.02 - 1.55]
-      Modelo 2: PUSH + MOORING + Controles    z_Push_Global  0.594 0.129   0.0000 ***             1.81 [1.41 - 2.33]
-      Modelo 2: PUSH + MOORING + Controles        z_Mooring -0.666 0.120   0.0000 ***             0.51 [0.41 - 0.65]
-      Modelo 2: PUSH + MOORING + Controles          z_idade -0.268 0.123   0.0296   *             0.76 [0.60 - 0.97]
-      Modelo 2: PUSH + MOORING + Controles          z_renda  0.123 0.125   0.3225  ns             1.13 [0.89 - 1.44]
-      Modelo 2: PUSH + MOORING + Controles    z_tempo_posse  0.240 0.111   0.0310   *             1.27 [1.02 - 1.58]
-Modelo 3: PUSH + MOORING + PULL (Completo)    z_Push_Global -0.155 0.169   0.3612  ns             0.86 [0.61 - 1.19]
-Modelo 3: PUSH + MOORING + PULL (Completo) z_Pull_Percepcao  1.268 0.182   0.0000 ***             3.55 [2.49 - 5.08]
-Modelo 3: PUSH + MOORING + PULL (Completo)        z_Mooring -0.933 0.143   0.0000 ***             0.39 [0.30 - 0.52]
-Modelo 3: PUSH + MOORING + PULL (Completo)          z_idade -0.258 0.134   0.0540   .             0.77 [0.59 - 1.00]
-Modelo 3: PUSH + MOORING + PULL (Completo)          z_renda  0.101 0.132   0.4434  ns             1.11 [0.85 - 1.43]
-Modelo 3: PUSH + MOORING + PULL (Completo)    z_tempo_posse  0.312 0.121   0.0101   *             1.37 [1.08 - 1.73]
+                                    Model          Predict.   Beta    SE  p-value Sig  Odds Ratio (OR)        IC 95%
+                Model  1: PUSH + Controls     z_Push_Global  0.288 0.110   0.0090  **             1.33 [1.07 - 1.65]
+                Model  1: PUSH + Controls           z_idade -0.276 0.118   0.0196   *             0.76 [0.60 - 0.96]
+                Model  1: PUSH + Controls           z_renda  0.115 0.121   0.3413  ns             1.12 [0.89 - 1.42]
+                Model  1: PUSH + Controls     z_tempo_posse  0.229 0.107   0.0320   *             1.26 [1.02 - 1.55]
+      Model  2: PUSH + MOORING + Controls     z_Push_Global  0.594 0.129   0.0000 ***             1.81 [1.41 - 2.33]
+      Model  2: PUSH + MOORING + Controls         z_Mooring -0.666 0.120   0.0000 ***             0.51 [0.41 - 0.65]
+      Model  2: PUSH + MOORING + Controls           z_idade -0.268 0.123   0.0296   *             0.76 [0.60 - 0.97]
+      Model  2: PUSH + MOORING + Controls           z_renda  0.123 0.125   0.3225  ns             1.13 [0.89 - 1.44]
+      Model  2: PUSH + MOORING + Controls     z_tempo_posse  0.240 0.111   0.0310   *             1.27 [1.02 - 1.58]
+Model  3: PUSH + MOORING + PULL (Full    )    z_Push_Global -0.155 0.169   0.3612  ns             0.86 [0.61 - 1.19]
+Model  3: PUSH + MOORING + PULL (Full    ) z_Pull_Percepcao  1.268 0.182   0.0000 ***             3.55 [2.49 - 5.08]
+Model  3: PUSH + MOORING + PULL (Full    )        z_Mooring -0.933 0.143   0.0000 ***             0.39 [0.30 - 0.52]
+Model  3: PUSH + MOORING + PULL (Full    )          z_idade -0.258 0.134   0.0540   .             0.77 [0.59 - 1.00]
+Model  3: PUSH + MOORING + PULL (Full    )          z_renda  0.101 0.132   0.4434  ns             1.11 [0.85 - 1.43]
+Model  3: PUSH + MOORING + PULL (Full    )    z_tempo_posse  0.312 0.121   0.0101   *             1.37 [1.08 - 1.73]
 </pre>
 </div>
 </div>
@@ -8072,16 +8081,16 @@ Modelo 3: PUSH + MOORING + PULL (Completo)    z_tempo_posse  0.312 0.121   0.010
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A abordagem classica de literatura para modelos PPM é a análise através de uma Regressão Estrutural Hierárquica em Dois Estágios, onde no primeiro estágio os itens são agrupados em fatores latentes de segunda ordem (push, pull e mooring)</p>
+<p>The conventional approach in the PPM literature is a two-stage hierarchical structural regression: in the first stage, items are grouped into second-order latent factors (push, pull and mooring)</p>
 <ol>
-<li><p><strong>Comparativo entre modelos 1 e 2:</strong>
-Quando os fatores são controlados por mooring (fatores de inércia e custo de troca) o efeito do push (as dores fruto da experiência com o produto) saltam de $OR = 1{,}33$ ($p = 0{,}009$) para $OR = 1{,}81$ ($p &lt; 0{,}001$). Isso ocorre porque as barreiras de saída camuflam a expressão direta do descontentamento do usuário.</p>
+<li><p><strong>Comparison between models 1 and 2:</strong>
+When the factors are controlled for mooring (inertia and switching costs), the effect of push (pain points arising from the product experience) increases from $OR = 1{,}33$ ($p = 0{,}009$) to $OR = 1{,}81$ ($p &lt; 0{,}001$). The report attributes this to switching barriers masking the direct expression of customer dissatisfaction.</p>
 </li>
-<li><p><strong>Comparativo entre modelos 2 e 3:</strong>
-A inclusão da percepção de pull (atratividade externa da concorrencia), $OR = 3{,}55, (p &lt; 0{,}001$) colapsa o regressor de push para $OR = 0{,}86$ ($p = 0{,}361$), tornando-o estatisticamente nulo e invertendo seu sinal, como se ter problemas no produto posse um fator que leva o usuário a manter a marca.</p>
+<li><p><strong>Comparison between models 2 and 3:</strong>
+Adding perceived pull (external competitor appeal), $OR = 3{,}55, (p &lt; 0{,}001$) reduces the push regressor to $OR = 0{,}86$ ($p = 0{,}361$), making it statistically non-significant and reversing its sign, as if product problems encouraged the customer to remain with the brand.</p>
 </li>
-<li><p><strong>Implicação Prática:</strong>
-Em uma análise tradicional, o Push seria descartado por falta de significância. No entanto, conforme demonstrado a seguir, essa anulação é fruto da sobreposição informacional ($r = 0{,}689$), e impossibilita uma análise diagnóstica sobre as causas da migração de marca exigindo técnicas de <strong>Decomposição de Shapley (Análise de dominância)</strong> para que se possa verificar o peso causal real de cada regressor</p>
+<li><p><strong>Practical implication:</strong>
+In a conventional analysis, Push would be discarded for lack of significance. However, the report attributes this cancellation to informational overlap ($r = 0{,}689$), which obstructs a diagnostic analysis of brand-switching causes and requires <strong>Shapley decomposition (dominance analysis)</strong> to assess the causal weight attributed to each regressor</p>
 </li>
 </ol>
 </div>
@@ -8128,9 +8137,10 @@ Em uma análise tradicional, o Push seria descartado por falta de significância
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<p class="translation-guide">Output guide: Spearman correlation matrix of predictors and outcome, followed by variance inflation factors. Variable identifiers are retained from the original analysis.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>===============================================================================================
-📌 DIAGNÓSTICO 1: MATRIZ DE CORRELAÇÃO DE SPEARMAN (Preditores vs. Desfecho)
+📌 DIAGNOSTIC  1: SPEARMAN CORRELATION MATRIX (Predictors vs. Outcome)
 ===============================================================================================
                   Y_estagio1  z_Push_Global  z_Pull_Percepcao  z_Mooring  z_idade  z_renda  z_tempo_posse
 Y_estagio1             1.000          0.208             0.312     -0.176   -0.103   -0.043          0.094
@@ -8142,9 +8152,9 @@ z_renda               -0.043         -0.152            -0.062     -0.007    0.57
 z_tempo_posse          0.094          0.100             0.006      0.037    0.078   -0.090          1.000
 
 ===============================================================================================
-📌 DIAGNÓSTICO 2: VARIANCE INFLATION FACTOR (PARADOXO DO VIF BAIXO)
+📌 DIAGNOSTIC  2: VARIANCE INFLATION FACTOR (LOW VIF PARADOX)
 ===============================================================================================
-        Variável  VIF
+        Variable  VIF
    z_Push_Global 2.04
 z_Pull_Percepcao 1.90
        z_Mooring 1.20
@@ -8163,9 +8173,9 @@ z_Pull_Percepcao 1.90
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Aqui, mesmo que tenhamos constatado semanticamente que a analise de regressão classica não faz sentido e verifiquemos que existe uma correlação fortissima (em termos comportamentais, r=0,69 significa variáveis super-hyper ligadas) e que a variável de barreiras (Mooring) tinha correlação negativa com a escolha final ($r = -0{,}18$), mas correlação positiva com os outros preditores ($r \approx 0{,}33$), o fator de inflação da variância encontra um valor plenamente aceitável (&lt;2.1 para todos os preditores).</p>
-<p>Existe um problema clássico onde a absorção de variância é causada, não pela inflação na matriz de covariância dos estimadores (VCOV), o que seria detectado pelo VIF, mas sim por fatores que englobam a variável dependente, causados pela relação triangular entre Push, Pull, e o desfecho (intenção de troca ou não de marca).</p>
-<p>Para comprovar esse efeito, executamos testes formais de deslocamento de parâmetros e supressão clássica (Conger; Clogg et al.).</p>
+<p>Here, although the conventional regression is considered difficult to interpret and a strong correlation is observed (in behavioral terms, r=0,69 indicates closely linked variables), the barrier variable (Mooring) has a negative correlation with the final choice ($r = -0{,}18$) and a positive correlation with the other predictors ($r \approx 0{,}33$), while the variance inflation factor remains acceptable (&lt;2.1 for all predictors).</p>
+<p>This is a classical problem in which variance absorption is caused not by inflation in the estimators’ covariance matrix (VCOV), which VIF would detect, but by factors involving the dependent variable and the triangular relationship between Push, Pull and the outcome (intention to switch brands).</p>
+<p>To investigate this effect, we apply formal tests of parameter shifts and classical suppression (Conger; Clogg et al.).</p>
 </div>
 </div>
 </div>
@@ -8261,19 +8271,20 @@ z_Pull_Percepcao 1.90
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<p class="translation-guide">Output guide: Conger classical suppression criterion and non-parametric bootstrap test. Delta Beta Observado = observed beta difference; Intervalo de Confiança = confidence interval; p-valor do Teste = test p-value.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>===============================================================================================
-📌 TESTE 1: CRITÉRIO MATEMÁTICO DE SUPRESSÃO CLÁSSICA (Conger, 1974)
+📌 TEST  1: CLASSICAL SUPPRESSION MATH CRITERION      (Conger, 1974)
 ===============================================================================================
 • r(Y, Push)                            = 0.1476
 • r(Y, Pull) * r(Push, Pull)            = 0.2101
-• Diferença [r(Y,Push) - Produto]       = -0.0626
+• Diff.     [r(Y,Push) - Product]       = -0.0626
 ===============================================================================================
-📌 TESTE 2: TESTE DE COLAPSO VIA BOOTSTRAP NÃO-PARAMÉTRICO (B = 1.000)
+📌 TEST  2: NON-PARAMETRIC BOOTSTRAP COLLAPSE TEST         (B = 1.000)
 ===============================================================================================
-• Delta Beta Observado (b_M2 - b_M3): 0.748
-• Intervalo de Confiança 95% (Boot):  [0.561 a 1.007]
-• p-valor do Teste de Supressão:     0.0000e+00
+• Observed Beta Delta  (b_M2 - b_M3): 0.748
+• Confidence interval    95% (Boot):  [0.561 a 1.007]
+• Suppression test p-value     :     0.0000e+00
 ===============================================================================================
 </pre>
 </div>
@@ -8287,17 +8298,17 @@ z_Pull_Percepcao 1.90
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>O teste de Conger comprovou a ocorrencia de <strong>supressão clássica</strong> entre as variáveis: como o produto das correlações excede a correlação direta [$r(Y, \text{Pull}) \times r(\text{Push}, \text{Pull}) &gt; r(Y, \text{Push})$], a álgebra matricial da regressão força a inversão de sinal do $\beta$ do Push, independentemente do tamanho amostral.</p>
-<p>Para testar a significância formal desse colapso contornando a propriedade de <strong>não-colapsibilidade</strong> da regressão logística (onde a inclusão de regressores afeta a escala latente dos estimadores), aplicamos um Bootstrap Não-Paramétrico com 2.000 replicações:</p>
+<p>Conger’s test showed the presence of <strong>classical suppression</strong> among the variables: because the product of the correlations exceeds the direct correlation [$r(Y, \text{Pull}) \times r(\text{Push}, \text{Pull}) &gt; r(Y, \text{Push})$], the report states that regression matrix algebra forces the sign of the Push $\beta$ to reverse, regardless of sample size.</p>
+<p>To test the formal significance of this collapse while accounting for the property of <strong>non-collapsibility</strong> in logistic regression (where adding regressors affects the latent scale of the estimators), we apply a non-parametric bootstrap with 2.000 replications (Portuguese thousands notation):</p>
 <ul>
-<li><strong>Magnitude do Colapso ($\Delta \beta$):</strong> $0{,}749$ (o $\beta$ do Push despenca de $+0{,}594$ para $-0{,}155$)</li>
-<li><strong>Intervalo de Confiança 95% (Boot):</strong> $[0{,}544 \text{ a } 1{,}021]$</li>
-<li><strong>$p$-valor Empírico:</strong> $p &lt; 0{,}0001$ (em nenhuma das 2.000 iterações o $\Delta \beta \le 0$)</li>
+<li><strong>Magnitude of the collapse ($\Delta \beta$):</strong> $0{,}749$ (the Push $\beta$ falls from $+0{,}594$ to $-0{,}155$)</li>
+<li><strong>95% confidence interval (bootstrap):</strong> $[0{,}544 \text{ a } 1{,}021]$</li>
+<li><strong>Empirical $p$-value:</strong> $p &lt; 0{,}0001$ (in none of the 2.000 iterations (Portuguese thousands notation) was $\Delta \beta \le 0$)</li>
 </ul>
-<p>Como o intervalo de confiança é estritamente positivo e distante de zero, fica formalmente comprovado que a inversão de sinal do Pushacontece por causa da da <strong>sobreposição informacional estrutural</strong> com o Pull ($r = 0{,}689$), e não de ausência de poder preditivo real.</p>
-<p>Essa sobreposição não é erro de coleta, amostragem ou formulação da pesquisa. Naturalmente, quanto mais problemas e fatores de aversão ao produto da sua marca atual, o comportamento do ser humano é começar a supervalorizar as qualidades em concorrentes.</p>
-<p>Para tratar dados com este perfil de sobreposição e colinearidade, adotamos a <strong>Decomposição de Shapley sobre o Pseudo-$R^2$ de McFadden (Análise de Dominância)</strong>.
-Em vez de forçar as variáveis a disputarem variância em uma única ordem de entrada arbitrária (onde o último a entrar é penalizado), este método calcula a contribuição marginal média de cada fator através de todos os $2^k$ subconjuntos de modelos possíveis ($2^3 = 8$ combinações para os três pilares), particionando o poder explicativo de forma cooperativa e restaurando a importância relativa real e positiva de cada dimensão a 100%.</p>
+<p>Because the confidence interval is strictly positive and far from zero, the report attributes the Push sign reversal to <strong>structural informational overlap</strong> with Pull ($r = 0{,}689$), rather than a lack of predictive power.</p>
+<p>This overlap is not attributed to an error in data collection, sampling or questionnaire design. The report suggests that, as problems and aversion to a current product increase, people may begin to overvalue the qualities of competing products.</p>
+<p>To analyse data with this pattern of overlap and collinearity, we use <strong>Shapley decomposition of McFadden’s Pseudo-$R^2$ (dominance analysis)</strong>.
+Instead of forcing variables to compete for variance in one arbitrary entry order (where the last to enter is penalized), this method calculates the average marginal contribution of each factor across all $2^k$ possible model subsets ($2^3 = 8$ combinations for the three pillars), cooperatively partitioning explanatory power and expressing the relative importance of each dimension as 100%.</p>
 </div>
 </div>
 </div>
@@ -8415,31 +8426,32 @@ Em vez de forçar as variáveis a disputarem variância em uma única ordem de e
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<p class="translation-guide">Output guide: evaluated submodels and relative importance decomposition. Submodelo = submodel; Apenas Controles = controls only; Pilar Teórico = theoretical pillar; Contribuição = contribution; Soma = sum.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>===============================================================================================
-🔍 SUBMODELOS AVALIADOS (2^3 = 8 Combinações de Predição)
+🔍 SUBMODELS EVALUATED  (2^3 = 8 Prediction combinations)
 ===============================================================================================
-• Submodelo ['Apenas Controles']: McFadden R² = 2.18%
-• Submodelo ['z_Push_Global']: McFadden R² = 3.38%
-• Submodelo ['z_Pull_Percepcao']: McFadden R² = 9.46%
-• Submodelo ['z_Mooring']: McFadden R² = 5.06%
-• Submodelo ['z_Push_Global', 'z_Pull_Percepcao']: McFadden R² = 10.53%
-• Submodelo ['z_Mooring', 'z_Push_Global']: McFadden R² = 8.98%
-• Submodelo ['z_Mooring', 'z_Pull_Percepcao']: McFadden R² = 18.85%
-• Submodelo ['z_Mooring', 'z_Push_Global', 'z_Pull_Percepcao']: McFadden R² = 18.99%
+• Submodel  ['Controls only   ']: McFadden R² = 2.18%
+• Submodel  ['z_Push_Global']: McFadden R² = 3.38%
+• Submodel  ['z_Pull_Percepcao']: McFadden R² = 9.46%
+• Submodel  ['z_Mooring']: McFadden R² = 5.06%
+• Submodel  ['z_Push_Global', 'z_Pull_Percepcao']: McFadden R² = 10.53%
+• Submodel  ['z_Mooring', 'z_Push_Global']: McFadden R² = 8.98%
+• Submodel  ['z_Mooring', 'z_Pull_Percepcao']: McFadden R² = 18.85%
+• Submodel  ['z_Mooring', 'z_Push_Global', 'z_Pull_Percepcao']: McFadden R² = 18.99%
 
 ===============================================================================================
-🏆 RESULTADO FINAL: DECOMPOSIÇÃO DE IMPORTÂNCIA RELATIVA A 100%
+🏆 FINAL RESULT: RELATIVE IMPORTANCE DECOMPOSITION       A 100%
 ===============================================================================================
-                     Pilar Teórico         Variável  Contribuição Shapley Importância Relativa (Parts-Worth)
-Push (Dores / Fatores de Expulsão)    z_Push_Global                0.0128                               7.6%
-    Pull (Atratividade do Mercado) z_Pull_Percepcao                0.0925                              55.0%
-       Mooring (Amarras / Inércia)        z_Mooring                0.0628                              37.3%
+                     Theory group          Variable  Shapley contribution Relative importance  (Parts-Worth)
+Push (Pain / Push factors        )    z_Push_Global                0.0128                               7.6%
+    Pull (Market appeal          ) z_Pull_Percepcao                0.0925                              55.0%
+       Mooring (Ties / Inertia   )        z_Mooring                0.0628                              37.3%
 -----------------------------------------------------------------------------------------------
-• McFadden Pseudo-R² Total:     19.0% (Equivalente a R² de 70%-90% em OLS — McFadden, 1979)
-• Nagelkerke Pseudo-R²:         29.3% (Variância explicada reescalonada)
-• AUC-ROC (Poder Discriminação): 0.788 (Forte capacidade de separar fiéis vs. vulneráveis)
-• Soma das Contribuições:        100.0%
+• McFadden Pseudo-R² Total:     19.0% (Equivalent to R² of 70%-90% em OLS — McFadden, 1979)
+• Nagelkerke Pseudo-R²:         29.3% (Rescaled explained variance     )
+• AUC-ROC (Discrimination     ): 0.788 (Strong ability to separate loyal vs. vulnerable  )
+• Sum of contributions  :        100.0%
 ===============================================================================================
 </pre>
 </div>
@@ -8453,13 +8465,13 @@ Push (Dores / Fatores de Expulsão)    z_Push_Global                0.0128      
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A aplicação da decomposição de Shapley foi capaz de viabilizar a análise dos dados.</p>
-<p>Ao contrário da regressão tradicional, a decomposição é capaz de captar o peso relativo da influência de cada fator sobre o todo. o ajuste foi considerado muito bom, com <strong>AUC-ROC = 0,788</strong> (capacidade de separar quem é fiel de quem é vulnerável em quase 80% das vezes) e <strong>Nagelkerke $R^2 = 29,3\%$</strong> (com McFadden de <strong>19,0%</strong>, considerado extremamente adequado para ajuste de modelos de escolha discreta).</p>
-<p>Dentro do ajuste, os fatores de descontentamento com a marca atual correspondem a 7,6%, os fatores de atração da concorrentes respondem a 55% da decisão e a resistencia a mudança responde a 37,3%.</p>
-<p>Como a variável resposta modela a vulnerabilidade/propensão à troca de marca, o fato de Pull (55,0%) e Mooring (37,3%) dominarem 92% da decisão enquanto Push tem apenas 7,6% significa que estar insatisfeito com a marca atual não é o gatilho principal da decisão imediata por outra marca no ato da troca. O cliente troca quando a concorrência é percebida como irresistível (Pull), desde que o custo de mudança (Mooring) não seja alto demais.</p>
-<p>nota de análise: há sessões posteriores da mesma análise que vinculam fortemente os fatores de push com a criação de rejeição definitiva com a marca, eles apenas não são tão relevantes como causa proximal da decisaõ de marca.</p>
-<p>Esses fatos possibilitam uma tomada de decisão mais precisa por parte do contratante, que pode inferir que os fatores determinantes de sucesso da marca se concentram na atração de novos clientes em vez da retenção.</p>
-<p>Com o primeiro nível do modelo hierárquico resolvido de forma logicamente aceitável e ortogonal pela decomposição, avançamos para o segundo estágio da modelagem aninhada, onde os microfatores e atributos granulares de cada fator são avaliados via key driver analysis</p>
+<p>Applying the Shapley decomposition made it possible to analyse the data.</p>
+<p>Unlike conventional regression, the decomposition captures each factor’s relative contribution to the whole. The report considers the fit very good, with <strong>AUC-ROC = 0,788</strong> (the ability to distinguish loyal from vulnerable customers in almost 80% of cases) and <strong>Nagelkerke $R^2 = 29,3\%$</strong> (with McFadden of <strong>19,0%</strong>, considered highly suitable for the fit of discrete choice models).</p>
+<p>Within the fitted model, dissatisfaction with the current brand accounts for 7,6%, competitor attraction for 55% and resistance to switching for 37,3%.</p>
+<p>Because the response models vulnerability or propensity to switch brands, the report interprets the dominance of Pull (55,0%) and Mooring (37,3%), together accounting for 92%, alongside Push at 7,6%, as indicating that dissatisfaction with the current brand is not the main immediate trigger. It suggests switching occurs when competitor appeal (Pull) is perceived as compelling and switching costs (Mooring) are not too high.</p>
+<p>Analysis note: later sections of the same analysis link push factors strongly to lasting brand rejection, but find them less relevant as a proximate cause of the brand-switching decision.</p>
+<p>The report suggests that these findings can support more precise decisions by the client, with brand success drivers concentrated on attracting new customers rather than retention.</p>
+<p>After using the decomposition to address the first level of the hierarchical model, the analysis proceeds to the second stage of nested modelling, where granular factors and attributes are assessed through key driver analysis</p>
 </div>
 </div>
 </div>
@@ -8535,33 +8547,34 @@ Push (Dores / Fatores de Expulsão)    z_Push_Global                0.0128      
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<p class="translation-guide">Output guide: isolated, covariate-adjusted odds ratios by driver. Pilar = pillar; IC = confidence interval; p-valor = p-value; ns não significativo = not significant.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>====================================================================================================
-🎯 DRIVER ANALYSIS: ODDS RATIOS ISOLADOS E CONTROLADOS (N=500)
+🎯 DRIVER ANALYSIS: ISOLATED AND ADJUSTED ODDS RATIOS  (N=500)
 ====================================================================================================
-              Pilar            Item   Beta    SE  Odds Ratio (OR)        IC 95%  p-valor Sig
-       PUSH (Dores)    fator_push_A  0.426 0.106             1.53 [1.24 - 1.88]   0.0001 ***
-       PUSH (Dores)    fator_push_B  0.379 0.105             1.46 [1.19 - 1.80]   0.0003 ***
-       PUSH (Dores)    fator_push_C  0.017 0.100             1.02 [0.84 - 1.24]   0.8675  ns
-       PUSH (Dores)    fator_push_D  0.326 0.107             1.39 [1.12 - 1.71]   0.0024  **
-       PUSH (Dores)    fator_push_E  0.333 0.109             1.40 [1.13 - 1.73]   0.0022  **
-       PUSH (Dores)    fator_push_F  0.164 0.106             1.18 [0.96 - 1.45]   0.1211  ns
-       PUSH (Dores)    fator_push_G  0.214 0.108             1.24 [1.00 - 1.53]   0.0474   *
-       PUSH (Dores)    fator_push_H  0.104 0.104             1.11 [0.91 - 1.36]   0.3151  ns
-       PUSH (Dores)    fator_push_I  0.133 0.106             1.14 [0.93 - 1.41]   0.2082  ns
-       PUSH (Dores)    fator_push_J  0.114 0.105             1.12 [0.91 - 1.38]   0.2771  ns
-       PUSH (Dores)    fator_push_K  0.327 0.112             1.39 [1.11 - 1.73]   0.0034  **
-       PUSH (Dores)    fator_push_L  0.187 0.106             1.21 [0.98 - 1.48]   0.0785   .
-PULL (Atratividade)    fator_pull_A  0.789 0.109             2.20 [1.78 - 2.72]   0.0000 ***
-PULL (Atratividade)    fator_pull_B  0.581 0.105             1.79 [1.45 - 2.20]   0.0000 ***
-PULL (Atratividade)    fator_pull_C  0.542 0.109             1.72 [1.39 - 2.13]   0.0000 ***
-PULL (Atratividade)    fator_pull_D  0.560 0.108             1.75 [1.42 - 2.16]   0.0000 ***
-MOORING (Barreiras) fator_mooring_A -0.138 0.100             0.87 [0.72 - 1.06]   0.1669  ns
-MOORING (Barreiras) fator_mooring_B -0.357 0.099             0.70 [0.58 - 0.85]   0.0003 ***
-MOORING (Barreiras) fator_mooring_C -0.439 0.104             0.64 [0.53 - 0.79]   0.0000 ***
-MOORING (Barreiras) fator_mooring_D -0.424 0.104             0.65 [0.53 - 0.80]   0.0000 ***
+              Group            Item   Beta    SE  Odds Ratio (OR)        IC 95%  p-value Sig
+       PUSH (Pain )    fator_push_A  0.426 0.106             1.53 [1.24 - 1.88]   0.0001 ***
+       PUSH (Pain )    fator_push_B  0.379 0.105             1.46 [1.19 - 1.80]   0.0003 ***
+       PUSH (Pain )    fator_push_C  0.017 0.100             1.02 [0.84 - 1.24]   0.8675  ns
+       PUSH (Pain )    fator_push_D  0.326 0.107             1.39 [1.12 - 1.71]   0.0024  **
+       PUSH (Pain )    fator_push_E  0.333 0.109             1.40 [1.13 - 1.73]   0.0022  **
+       PUSH (Pain )    fator_push_F  0.164 0.106             1.18 [0.96 - 1.45]   0.1211  ns
+       PUSH (Pain )    fator_push_G  0.214 0.108             1.24 [1.00 - 1.53]   0.0474   *
+       PUSH (Pain )    fator_push_H  0.104 0.104             1.11 [0.91 - 1.36]   0.3151  ns
+       PUSH (Pain )    fator_push_I  0.133 0.106             1.14 [0.93 - 1.41]   0.2082  ns
+       PUSH (Pain )    fator_push_J  0.114 0.105             1.12 [0.91 - 1.38]   0.2771  ns
+       PUSH (Pain )    fator_push_K  0.327 0.112             1.39 [1.11 - 1.73]   0.0034  **
+       PUSH (Pain )    fator_push_L  0.187 0.106             1.21 [0.98 - 1.48]   0.0785   .
+PULL (Appeal      )    fator_pull_A  0.789 0.109             2.20 [1.78 - 2.72]   0.0000 ***
+PULL (Appeal      )    fator_pull_B  0.581 0.105             1.79 [1.45 - 2.20]   0.0000 ***
+PULL (Appeal      )    fator_pull_C  0.542 0.109             1.72 [1.39 - 2.13]   0.0000 ***
+PULL (Appeal      )    fator_pull_D  0.560 0.108             1.75 [1.42 - 2.16]   0.0000 ***
+MOORING (Barriers ) fator_mooring_A -0.138 0.100             0.87 [0.72 - 1.06]   0.1669  ns
+MOORING (Barriers ) fator_mooring_B -0.357 0.099             0.70 [0.58 - 0.85]   0.0003 ***
+MOORING (Barriers ) fator_mooring_C -0.439 0.104             0.64 [0.53 - 0.79]   0.0000 ***
+MOORING (Barriers ) fator_mooring_D -0.424 0.104             0.65 [0.53 - 0.80]   0.0000 ***
 ----------------------------------------------------------------------------------------------------
-Legenda Sig: *** p&lt;0.001 | ** p&lt;0.01 | * p&lt;0.05 | . p&lt;0.1 | ns não significativo
+Sig legend : *** p&lt;0.001 | ** p&lt;0.01 | * p&lt;0.05 | . p&lt;0.1 | ns not significant
 </pre>
 </div>
 </div>
@@ -8574,11 +8587,11 @@ Legenda Sig: *** p&lt;0.001 | ** p&lt;0.01 | * p&lt;0.05 | . p&lt;0.1 | ns não 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Da mesma forma que no primeiro nível, as variáveis micro também são relacionadas entre sí. Aqui adotamos a abordagem Key Driver Analysis com Modelos Bivariados Ajustados por Covariáveis. Cada atributo foi estimado de forma independente, controlando rigorosamente por idade, renda e tempo de posse, garantindo Odds Ratios limpos, estáveis e diretamente comparáveis.</p>
-<p>Cada atributo granular foi estimado em regressões independentes, fixando o controle estatístico rigoroso pelas variáveis de perfil:</p>
+<p>As at the first level, the granular variables are also related to one another. Here the analysis uses key driver analysis with covariate-adjusted bivariate models. Each attribute is estimated independently, controlling for age, income and length of ownership, to obtain comparable odds ratios.</p>
+<p>Each granular attribute was estimated in a separate regression, controlling for profile variables:</p>
 <p>$$\text{logit}(P(Y=1)) = \alpha + \beta_k \cdot \text{Item}_k + \gamma_1 \cdot \text{Idade} + \gamma_2 \cdot \text{Renda} + \gamma_3 \cdot \text{Tempo de Posse}$$</p>
-<p>Neste modelo, apenas 6 dos fatores contém 1 em seu intervalo com confiança a 95% e todos os betas da regressão tem o sinal esperado.</p>
-<p>Aqui os rótulos reais e análise sobre os microfatores está suprimida por respeito a acordo de confidencialidade sobre o produto e marca pesquisados, preservando-se integralmente a estrutura matemática, as covariâncias e a interpretabilidade dos estimadores.</p>
+<p>In this model, only 6 factors have 1 in their 95% confidence interval, and all regression betas have the expected sign.</p>
+<p>The actual labels and analysis of the granular factors are withheld under the confidentiality agreement for the product and brand studied, while the mathematical structure, covariances, and interpretability of the estimators are preserved.</p>
 </div>
 </div>
 </div>
@@ -8696,33 +8709,34 @@ Legenda Sig: *** p&lt;0.001 | ** p&lt;0.01 | * p&lt;0.05 | . p&lt;0.1 | ns não 
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<p class="translation-guide">Output guide: relative driver strength adjusted for demographic variables. Dominância Macro = macro-level dominance; Impacto = impact; DP = standard deviation; Risco de Churn = switching risk; Proteção = retention protection.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>===================================================================================================================
-🎯 DRIVER ANALYSIS: FORÇA RELATIVA PURA CONTROLADA POR DEMOGRAFIA (N=500)
+🎯 DRIVER ANALYSIS: RELATIVE STRENGTH ADJUSTED FOR DEMOGRAPHICS   (N=500)
 ===================================================================================================================
-      Pilar Teórico            Item   Beta    SE  Odds Ratio (OR)        IC 95%  p-valor Sig Dominância Macro (Shapley)                         Impacto por +1 DP
-PULL (Atratividade)    fator_pull_A  0.789 0.109             2.20 [1.78 - 2.72]   0.0000 ***                      55.0% +120.1% Risco de Churn (Expulsão/Atração)
-PULL (Atratividade)    fator_pull_B  0.581 0.105             1.79 [1.45 - 2.20]   0.0000 ***                      55.0%  +78.8% Risco de Churn (Expulsão/Atração)
-PULL (Atratividade)    fator_pull_D  0.560 0.108             1.75 [1.42 - 2.16]   0.0000 ***                      55.0%  +75.0% Risco de Churn (Expulsão/Atração)
-PULL (Atratividade)    fator_pull_C  0.542 0.109             1.72 [1.39 - 2.13]   0.0000 ***                      55.0%  +72.0% Risco de Churn (Expulsão/Atração)
-MOORING (Barreiras) fator_mooring_C -0.439 0.104             0.64 [0.53 - 0.79]   0.0000 ***                      37.3%        -35.5% Proteção (Retenção/Inércia)
-       PUSH (Dores)    fator_push_A  0.426 0.106             1.53 [1.24 - 1.88]   0.0001 ***                       7.6%  +53.1% Risco de Churn (Expulsão/Atração)
-MOORING (Barreiras) fator_mooring_D -0.424 0.104             0.65 [0.53 - 0.80]   0.0000 ***                      37.3%        -34.6% Proteção (Retenção/Inércia)
-       PUSH (Dores)    fator_push_B  0.379 0.105             1.46 [1.19 - 1.80]   0.0003 ***                       7.6%  +46.0% Risco de Churn (Expulsão/Atração)
-MOORING (Barreiras) fator_mooring_B -0.357 0.099             0.70 [0.58 - 0.85]   0.0003 ***                      37.3%        -30.0% Proteção (Retenção/Inércia)
-       PUSH (Dores)    fator_push_E  0.333 0.109             1.40 [1.13 - 1.73]   0.0022  **                       7.6%  +39.6% Risco de Churn (Expulsão/Atração)
-       PUSH (Dores)    fator_push_K  0.327 0.112             1.39 [1.11 - 1.73]   0.0034  **                       7.6%  +38.7% Risco de Churn (Expulsão/Atração)
-       PUSH (Dores)    fator_push_D  0.326 0.107             1.39 [1.12 - 1.71]   0.0024  **                       7.6%  +38.5% Risco de Churn (Expulsão/Atração)
-       PUSH (Dores)    fator_push_G  0.214 0.108             1.24 [1.00 - 1.53]   0.0474   *                       7.6%  +23.8% Risco de Churn (Expulsão/Atração)
-       PUSH (Dores)    fator_push_L  0.187 0.106             1.21 [0.98 - 1.48]   0.0785   .                       7.6%  +20.6% Risco de Churn (Expulsão/Atração)
-       PUSH (Dores)    fator_push_F  0.164 0.106             1.18 [0.96 - 1.45]   0.1211  ns                       7.6%         Efeito Neutro / Não Significativo
-MOORING (Barreiras) fator_mooring_A -0.138 0.100             0.87 [0.72 - 1.06]   0.1669  ns                      37.3%         Efeito Neutro / Não Significativo
-       PUSH (Dores)    fator_push_I  0.133 0.106             1.14 [0.93 - 1.41]   0.2082  ns                       7.6%         Efeito Neutro / Não Significativo
-       PUSH (Dores)    fator_push_J  0.114 0.105             1.12 [0.91 - 1.38]   0.2771  ns                       7.6%         Efeito Neutro / Não Significativo
-       PUSH (Dores)    fator_push_H  0.104 0.104             1.11 [0.91 - 1.36]   0.3151  ns                       7.6%         Efeito Neutro / Não Significativo
-       PUSH (Dores)    fator_push_C  0.017 0.100             1.02 [0.84 - 1.24]   0.8675  ns                       7.6%         Efeito Neutro / Não Significativo
+      Theory group             Item   Beta    SE  Odds Ratio (OR)        IC 95%  p-value Sig Macro dominance  (Shapley)                         Impact per  +1 DP
+PULL (Appeal      )    fator_pull_A  0.789 0.109             2.20 [1.78 - 2.72]   0.0000 ***                      55.0% +120.1% Churn risk (Push/Pull)
+PULL (Appeal      )    fator_pull_B  0.581 0.105             1.79 [1.45 - 2.20]   0.0000 ***                      55.0%  +78.8% Churn risk (Push/Pull)
+PULL (Appeal      )    fator_pull_D  0.560 0.108             1.75 [1.42 - 2.16]   0.0000 ***                      55.0%  +75.0% Churn risk (Push/Pull)
+PULL (Appeal      )    fator_pull_C  0.542 0.109             1.72 [1.39 - 2.13]   0.0000 ***                      55.0%  +72.0% Churn risk (Push/Pull)
+MOORING (Barriers ) fator_mooring_C -0.439 0.104             0.64 [0.53 - 0.79]   0.0000 ***                      37.3%        -35.5% Protection (Retention)
+       PUSH (Pain )    fator_push_A  0.426 0.106             1.53 [1.24 - 1.88]   0.0001 ***                       7.6%  +53.1% Churn risk (Push/Pull)
+MOORING (Barriers ) fator_mooring_D -0.424 0.104             0.65 [0.53 - 0.80]   0.0000 ***                      37.3%        -34.6% Protection (Retention)
+       PUSH (Pain )    fator_push_B  0.379 0.105             1.46 [1.19 - 1.80]   0.0003 ***                       7.6%  +46.0% Churn risk (Push/Pull)
+MOORING (Barriers ) fator_mooring_B -0.357 0.099             0.70 [0.58 - 0.85]   0.0003 ***                      37.3%        -30.0% Protection (Retention)
+       PUSH (Pain )    fator_push_E  0.333 0.109             1.40 [1.13 - 1.73]   0.0022  **                       7.6%  +39.6% Churn risk (Push/Pull)
+       PUSH (Pain )    fator_push_K  0.327 0.112             1.39 [1.11 - 1.73]   0.0034  **                       7.6%  +38.7% Churn risk (Push/Pull)
+       PUSH (Pain )    fator_push_D  0.326 0.107             1.39 [1.12 - 1.71]   0.0024  **                       7.6%  +38.5% Churn risk (Push/Pull)
+       PUSH (Pain )    fator_push_G  0.214 0.108             1.24 [1.00 - 1.53]   0.0474   *                       7.6%  +23.8% Churn risk (Push/Pull)
+       PUSH (Pain )    fator_push_L  0.187 0.106             1.21 [0.98 - 1.48]   0.0785   .                       7.6%  +20.6% Churn risk (Push/Pull)
+       PUSH (Pain )    fator_push_F  0.164 0.106             1.18 [0.96 - 1.45]   0.1211  ns                       7.6%         Neutral / Not significant
+MOORING (Barriers ) fator_mooring_A -0.138 0.100             0.87 [0.72 - 1.06]   0.1669  ns                      37.3%         Neutral / Not significant
+       PUSH (Pain )    fator_push_I  0.133 0.106             1.14 [0.93 - 1.41]   0.2082  ns                       7.6%         Neutral / Not significant
+       PUSH (Pain )    fator_push_J  0.114 0.105             1.12 [0.91 - 1.38]   0.2771  ns                       7.6%         Neutral / Not significant
+       PUSH (Pain )    fator_push_H  0.104 0.104             1.11 [0.91 - 1.36]   0.3151  ns                       7.6%         Neutral / Not significant
+       PUSH (Pain )    fator_push_C  0.017 0.100             1.02 [0.84 - 1.24]   0.8675  ns                       7.6%         Neutral / Not significant
 -------------------------------------------------------------------------------------------------------------------
-Legenda Sig: *** p&lt;0.001 | ** p&lt;0.01 | * p&lt;0.05 | . p&lt;0.1 | ns não significativo
+Sig legend : *** p&lt;0.001 | ** p&lt;0.01 | * p&lt;0.05 | . p&lt;0.1 | ns not significant
 </pre>
 </div>
 </div>
@@ -8735,17 +8749,17 @@ Legenda Sig: *** p&lt;0.001 | ** p&lt;0.01 | * p&lt;0.05 | . p&lt;0.1 | ns não 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Finalizando o estudo: para contornar a sobreposição informacional entre os atributos sem distorcer as propriedades matemáticas dos modelos, adotamos uma abordagem hierárquica em dois níveis</p>
+<p>To conclude, the study uses a two-level hierarchical approach to address informational overlap among attributes without distorting the mathematical properties of the models</p>
 <ol>
-<li><p><strong>Nível Macro (Dominância Estrutural de 1ª Ordem):</strong>
-A Decomposição de Shapley sobre o $\text{Pseudo-}R^2$ de McFadden divide de forma justa o poder preditivo global do sistema ($55{,}0\%$ Pull, $37{,}3\%$ Mooring e $7{,}6\%$ Push), solucionando a dependência da ordem de entrada e a supressão entre os fatores latentes.</p>
+<li><p><strong>Macro level (1st-order structural dominance):</strong>
+The Shapley decomposition of McFadden’s $\text{Pseudo-}R^2$ allocates the system’s overall predictive power ($55{,}0\%$ Pull, $37{,}3\%$ Mooring and $7{,}6\%$ Push), addressing dependence on entry order and suppression among latent factors.</p>
 </li>
-<li><p><strong>Nível Micro (Key Drivers Bivariados Controlados):</strong>
-Para identificar quais atributos específicos movem a agulha dentro de cada pilar, cada atributo foi estimado de forma independente, controlando estritamente por variáveis sociodemográficas básicas:
+<li><p><strong>Micro level (covariate-controlled bivariate key drivers):</strong>
+To identify the specific attributes driving each pillar, each attribute was estimated independently, controlling for basic sociodemographic variables:
 $$\text{logit}(P(Y=1)) = \alpha + \beta_k \cdot \text{Item}_k + \gamma_1 \cdot \text{Idade} + \gamma_2 \cdot \text{Renda} + \gamma_3 \cdot \text{Tempo de Posse}$$</p>
 </li>
 </ol>
-<p>Dessa forma, os <strong>Odds Ratios (OR)</strong> e seus <strong>Intervalos de Confiança a 95%</strong> preservam integralmente sua interpretação probabilística exata (tamanho de efeito por $+1$ desvio-padrão de dor, atração ou barreira), permitindo avaliar simultaneamente a força intrínseca do atributo e a dominância do seu macrobloco.</p>
+<p>In this way, the <strong>Odds Ratios (OR)</strong> and their <strong>95% confidence intervals</strong> retain their exact probabilistic interpretation (effect size per $+1$ standard deviation of pain, attraction or barrier), allowing the intrinsic strength of each attribute and the dominance of its macro group to be assessed together.</p>
 </div>
 </div>
 </div>

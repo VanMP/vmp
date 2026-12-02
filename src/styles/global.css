@@ -73,37 +73,48 @@ a:focus-visible {
 }
 
 .marquee-track-applications {
-  animation: marquee 55s linear infinite;
+  animation: marquee 350s linear infinite;
 }
 
 @media (min-width: 768px) {
   .marquee-track-applications {
-    animation: marquee 135s linear infinite;
+    animation: marquee 300s linear infinite;
   }
 }
 
 .marquee-track-methods {
-  animation: marquee 58s linear infinite;
+  animation: marquee 360s linear infinite;
 }
 
 @media (min-width: 768px) {
   .marquee-track-methods {
-    animation: marquee 140s linear infinite;
+    animation: marquee 310s linear infinite;
   }
 }
 
 .marquee-track-stacks {
-  animation: marquee 35s linear infinite;
+  animation: marquee 220s linear infinite;
 }
 
 @media (min-width: 768px) {
   .marquee-track-stacks {
-    animation: marquee 85s linear infinite;
+    animation: marquee 190s linear infinite;
   }
 }
 
-.marquee-container:hover .marquee-track {
+.marquees-paused .marquee-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-container:focus-visible {
+  outline: 2px solid var(--color-wine);
+  outline-offset: 4px;
 }
 
 /* Scrollbar styling matching the warm theme */

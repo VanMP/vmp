@@ -1,0 +1,17 @@
+.mobile-plot-details { display: none; }
+html.mobile-plot, html.mobile-plot body { height: auto; overflow-y: auto; }
+html.mobile-plot .plotly-graph-div { height: 700px !important; }
+html.mobile-plot .hoverlayer, html.mobile-plot .hovertext { visibility: hidden; }
+html.mobile-plot .mobile-plot-details {
+    display: block;
+    box-sizing: border-box;
+    margin: 0 10px 10px;
+    padding: 10px 12px;
+    border: 1px solid #dcd5c5;
+    border-radius: 8px;
+    color: #29252a;
+    background: #faf7f0;
+    font: 14px/1.4 sans-serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

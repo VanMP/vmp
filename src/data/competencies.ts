@@ -21,6 +21,7 @@ export type Competency = {
   
   // Projetos Relacionados no Portfólio
   relatedProjectIds: string[];
+  relatedStudyIds?: string[];
 };
 
 export const competencies: Competency[] = [
@@ -32,8 +33,8 @@ export const competencies: Competency[] = [
     tagline: "Testes controlados, mitigação de risco financeiro e inferência causal estrita",
     taglineEn: "Controlled testing, financial risk mitigation, and strict causal inference",
     icon: "chart-bar",
-    businessImpact: "Provar com rigor científico se uma mudança de produto, nova funcionalidade, alteração de política de preços ou campanha realmente gerou receita ou se o resultado teria acontecido de qualquer forma. Permite que a liderança tome decisões seguras antes de comprometer o negócio, avaliando matematicamente o risco financeiro de tomar a decisão errada e viabilizando testes confiáveis mesmo quando não é possível criar um grupo de controle tradicional.",
-    businessImpactEn: "Rigorously proving with scientific methods whether a product change, new feature, pricing update, or campaign genuinely drove incremental revenue or if the outcome would have happened anyway. Enables leadership to make sound go/no-go decisions before committing capital, mathematically bounding the financial risk of false positives and enabling trustworthy causal tests even when classic control groups are unavailable.",
+    businessImpact: "Avaliar o impacto de alterações de produto, preço ou campanhas com testes e métodos causais, considerando a incerteza e o risco de decisão.",
+    businessImpactEn: "Evaluate product, pricing or campaign changes using experiments and causal methods, accounting for uncertainty and decision risk.",
     marketTerms: [
       "Validação de Lançamentos de Produto (Decisões de Go/No-Go)",
       "Mensuração de Incrementalidade Real vs. Coincidência",
@@ -86,8 +87,8 @@ export const competencies: Competency[] = [
     tagline: "Otimização de mix, escolha discreta, valoração de atributos e precificação",
     taglineEn: "Mix optimization, discrete choice, attribute valuation, and pricing",
     icon: "currency-dollar",
-    businessImpact: "Descobrir a combinação ideal de funcionalidades, versões e preços para maximizar a receita e a margem da empresa sem canibalizar as próprias vendas. Ajuda a definir quais produtos ou planos manter, cortar ou lançar, quantificando exatamente quanto o consumidor aceita pagar por cada diferencial e simulando a migração de clientes em diferentes cenários de concorrência.",
-    businessImpactEn: "Discovering the optimal combination of features, tiers, and price points to maximize company revenue and profit margins without self-cannibalization. Guides decisions on which products or plans to keep, prune, or launch by quantifying exact consumer willingness to pay for distinct attributes and simulating customer switching across competitive scenarios.",
+    businessImpact: "Analisar preferências, disposição a pagar e cenários de concorrência para apoiar decisões sobre funcionalidades, preços e portefólio.",
+    businessImpactEn: "Analyse preferences, willingness to pay and competitive scenarios to support feature, pricing and portfolio decisions.",
     marketTerms: [
       "Estratégia de Precificação & Elasticidade de Demanda",
       "Otimização de Portfólio & Mix de Produtos",
@@ -126,7 +127,8 @@ export const competencies: Competency[] = [
       "Constrained Non-Linear Numerical Optimization (L-BFGS-B / SciPy)",
       "Price Sensitivity Curves & Compensated Demand"
     ],
-    relatedProjectIds: ["conjoint-portfolio-optimization"]
+    relatedProjectIds: ["conjoint-portfolio-optimization"],
+    relatedStudyIds: ["product-choice", "concept-evaluation"]
   },
   {
     id: "customer-lifecycle-retention",
@@ -136,8 +138,8 @@ export const competencies: Competency[] = [
     tagline: "Acompanhamento longitudinal, jornada, prevenção de churn e otimização de LTV",
     taglineEn: "Longitudinal tracking, customer journey, churn prevention, and LTV optimization",
     icon: "user-group",
-    businessImpact: "Acompanhar como a percepção, satisfação e a lealdade do cliente evoluem ao longo do tempo, medindo o peso real de cada ponto de contato da jornada do primeiro uso ao atendimento e pós-venda. O foco é descobrir com antecedência quem corre risco de cancelar ou esfriar a relação, sabendo exatamente em quais gargalos investir para melhorar a satisfação, prolongar o tempo de retenção e aumentar o valor financeiro gerado pelo cliente ao longo da vida (LTV).",
-    businessImpactEn: "Tracking how customer perception, satisfaction, and loyalty evolve over time by measuring the true weight of each journey touchpoint—from first onboarding to support and post-sales. The focus lies in identifying early churn risks or disengagement, revealing precisely which bottlenecks to address to boost satisfaction, extend retention lifespan, and maximize Customer Lifetime Value (LTV).",
+    businessImpact: "Acompanhar satisfação e jornada do cliente, identificar sinais de churn e apoiar decisões de retenção e valor do cliente (LTV).",
+    businessImpactEn: "Track satisfaction and the customer journey, identify churn signals and support retention and customer lifetime value (LTV) decisions.",
     marketTerms: [
       "Acompanhamento Longitudinal de Satisfação (CSAT, NPS, CES)",
       "Mapeamento & Peso de Touchpoints na Jornada",
@@ -178,7 +180,8 @@ export const competencies: Competency[] = [
       "Structural Equation Modeling (SEM for Satisfaction Constructs)",
       "Transition Chains & Latent State Models (Engagement Cycle)"
     ],
-    relatedProjectIds: ["collinearity-suppression-ppm"]
+    relatedProjectIds: ["collinearity-suppression-ppm"],
+    relatedStudyIds: ["product-beta"]
   },
   {
     id: "marketing-science-brand-attribution",
@@ -188,8 +191,8 @@ export const competencies: Competency[] = [
     tagline: "Decomposição de Shapley, Key Driver Analysis e diagnóstico de multicolinearidade",
     taglineEn: "Shapley decomposition, Key Driver Analysis, and strict multicollinearity diagnosis",
     icon: "presentation-chart",
-    businessImpact: "Mostrar onde colocar ou cortar orçamento de marketing para gerar mais vendas sem desperdício, e identificar com precisão o que realmente faz o cliente preferir a sua marca em vez do concorrente. Descobrir o que os clientes pensam da sua marca, o quanto ela alcança e o que faz seu cliente ficar nela ou trocar.",
-    businessImpactEn: "Revealing where to allocate or trim marketing spend to drive revenue without waste, and accurately identifying what truly drives customers to choose your brand over competitors. Uncovering how customers perceive your brand, its real reach, and what drives customer retention versus brand switching.",
+    businessImpact: "Analisar perceção de marca, preferência e desempenho de marketing para apoiar decisões sobre comunicação e investimento.",
+    businessImpactEn: "Analyse brand perception, preference and marketing performance to support communications and investment decisions.",
     marketTerms: [
       "Marketing Mix Modeling (MMM)",
       "Atribuição Causal & Eficácia de Canais",
@@ -242,8 +245,8 @@ export const competencies: Competency[] = [
     tagline: "Modelos de espaço de estados, filtro de Kalman e detecção de quebras estruturais",
     taglineEn: "State-space models, Kalman filtering, and structural break detection",
     icon: "trending-up",
-    businessImpact: "Extrair o sinal real e a direção subjacente de métricas críticas (financeiras, operacionais, de produto ou mercado), isolando ruídos estocásticos transitórios e oscilações sazonais sobrepostas. Permite dimensionar recursos com antecedência: desde capacidade de atendimento e infraestrutura computacional até gestão de estoques e liquidez de caixa, gerando projeções com intervalos analíticos de incerteza e identificando em tempo real anomalias pontuais ou quebras permanentes de comportamento no sistema.",
-    businessImpactEn: "Extracting the true signal and underlying direction of critical metrics (financial, operational, product, or market), isolating transient stochastic noise and overlapping seasonal swings. Enables proactive resource allocation—from customer support staffing and compute infrastructure to inventory management and cash liquidity—by generating forecasts with analytical uncertainty intervals while identifying point anomalies or permanent structural breaks in real time.",
+    businessImpact: "Analisar tendências, sazonalidade e alterações estruturais para apoiar projeções e planeamento com incerteza explícita.",
+    businessImpactEn: "Analyse trends, seasonality and structural changes to support forecasting and planning with explicit uncertainty.",
     marketTerms: [
       "Previsão de Demanda & Capacidade",
       "Dimensionamento Operacional & Recursos",
@@ -294,8 +297,8 @@ export const competencies: Competency[] = [
     tagline: "Arquiteturas supervisionadas, redes neurais, predição calibrada e Explainable AI",
     taglineEn: "Supervised architectures, neural networks, calibrated prediction, and Explainable AI",
     icon: "shield-check",
-    businessImpact: "Construir arquiteturas preditivas supervisionadas (árvores de gradiente e redes neurais densas) capazes de antecipar comportamentos, detectar anomalias e classificar eventos complexos de negócio em escala. O foco reside em unir alta acurácia preditiva à calibração rigorosa de probabilidades e otimização de matriz de custo, garantindo que cada linha de corte gere valor econômico direto.",
-    businessImpactEn: "Building supervised predictive architectures (gradient boosted trees and dense neural networks) capable of anticipating behaviors, detecting anomalies, and classifying complex business events at scale. The focus lies in pairing high predictive accuracy with rigorous probability calibration and cost-matrix threshold tuning, ensuring every operational cutoff delivers direct financial value.",
+    businessImpact: "Aplicar modelos preditivos à classificação e deteção de anomalias, avaliando desempenho, calibração e custos de decisão.",
+    businessImpactEn: "Apply predictive models to classification and anomaly detection, evaluating performance, calibration and decision costs.",
     marketTerms: [
       "Explainable AI",
       "Modelagem Preditiva",
@@ -346,8 +349,8 @@ export const competencies: Competency[] = [
     tagline: "Mineração de texto, embeddings, busca semântica e extração estruturada de dados",
     taglineEn: "Text mining, embeddings, semantic search, and structured data extraction",
     icon: "document-text",
-    businessImpact: "Transformar montanhas de textos não estruturados (avaliações de produto, chamados de atendimento, comentários e documentos técnicos) em indicadores quantitativos acionáveis e variáveis estruturadas para suporte à tomada de decisão.",
-    businessImpactEn: "Converting large volumes of unstructured text (customer reviews, support tickets, survey feedback, and technical documents) into actionable quantitative signals and structured features for decision-making.",
+    businessImpact: "Transformar comentários, avaliações e documentos em informação estruturada e indicadores para apoiar decisões.",
+    businessImpactEn: "Turn feedback, reviews and documents into structured information and indicators that support decisions.",
     marketTerms: [
       "Text Mining",
       "Information Extraction (IE)",
@@ -400,8 +403,8 @@ export const competencies: Competency[] = [
     tagline: "Diagnósticos de premissas, correção de viés de não-resposta e estimadores robustos",
     taglineEn: "Assumption diagnostics, non-response bias correction, and robust estimators",
     icon: "shield-check",
-    businessImpact: "Garantir que números, pesquisas e modelos reflitam a realidade econômica sem serem contaminados por distorções amostrais, abandono de respondentes ou quebra de pressupostos matemáticos. Audita criticamente as bases de dados e aplica correções estatísticas estritas para que a liderança tome decisões sobre dados confiáveis, prevenindo conclusões ilusórias causadas por variâncias instáveis, viés de seleção ou multicolinearidade severa.",
-    businessImpactEn: "Ensuring figures, market surveys, and models reflect true economic reality rather than being distorted by sample attrition, non-response bias, or violated mathematical assumptions. Rigorously audits data foundations and applies robust statistical corrections so leadership acts on trustworthy signals, eliminating false conclusions driven by heteroskedasticity, selection bias, or severe multicollinearity.",
+    businessImpact: "Avaliar pressupostos, viés de seleção e qualidade dos dados, aplicando diagnósticos e correções estatísticas adequadas.",
+    businessImpactEn: "Assess assumptions, selection bias and data quality, applying appropriate statistical diagnostics and corrections.",
     marketTerms: [
       "Isolamento de Elasticidade sem Distorções",
       "Correção de Viés de Não-Resposta & Abandono",

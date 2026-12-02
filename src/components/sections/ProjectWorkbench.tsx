@@ -5,6 +5,7 @@ import { stackItems, type StackItem } from "../../data/stack";
 import { applications, type Application } from "../../data/applications";
 import { competencies, type Competency } from "../../data/competencies";
 import { MathText } from "../common/MathText";
+import ProfessionalExperience, { professionalStudies } from "./ProfessionalExperience";
 
 function getProjectIcon(id: string, colorClass: string) {
   switch (id) {
@@ -162,14 +163,34 @@ const playDrawerSound = (type: "open" | "close") => {
 };
 
 export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps) {
-  const [activeDrawer, setActiveDrawer] = useState<"projects" | "competencies" | "stack">("projects");
+  const [activeDrawer, setActiveDrawer] = useState<"projects" | "studies" | "competencies" | "stack">("projects");
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
   const [selectedCompetencyId, setSelectedCompetencyId] = useState<string>("experimentation-causal-decision");
+  const [selectedStudyId, setSelectedStudyId] = useState(professionalStudies[0].id);
 
   // Sidebar Collapse & Selector Drawer States
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; title?: string } | null>(null);
+
+  useEffect(() => {
+    const showStudies = () => setActiveDrawer("studies");
+    const showStudiesForAnchor = () => {
+      if (window.location.hash === "#experience") showStudies();
+    };
+    showStudiesForAnchor();
+    window.addEventListener("hashchange", showStudiesForAnchor);
+    window.addEventListener("show-professional-studies", showStudies);
+    return () => {
+      window.removeEventListener("hashchange", showStudiesForAnchor);
+      window.removeEventListener("show-professional-studies", showStudies);
+    };
+  }, []);
+  const [imageZoom, setImageZoom] = useState(1);
+
+  useEffect(() => {
+    setImageZoom(1);
+  }, [lightboxImage?.src]);
 
   // Selection States
   const [selectedProjectId, setSelectedProjectId] = useState<string>("nlp-text-intelligence");
@@ -368,7 +389,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
   };
 
   return (
-    <section className="px-6 py-4 md:px-8 md:py-6 w-full font-sans flex flex-col gap-6">
+    <section id="projects" className="px-6 py-4 md:px-8 md:py-6 w-full font-sans flex flex-col gap-6">
 
       {/* Title with Flanking Lines and Ornaments */}
       <div className="flex items-center justify-center gap-4 w-full select-none">
@@ -660,9 +681,9 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex-1 sm:flex-none px-3 py-1 bg-[#4E5F2A] hover:bg-[#5C5E26] text-[#FAF6EF] font-sans rounded-lg font-bold text-[10px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
-                                        title={lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English"}
+                                        title={activeProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Tradução parcial; partes permanecem em português" : "Partial translation; some content remains in Portuguese") : (lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English")}
                                       >
-                                        <span>🇺🇸</span> {lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)"} ↗
+                                        <span>🇺🇸</span> {activeProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Notebook EN parcial" : "Notebook EN partial") : (lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)")} ↗
                                       </a>
                                     )}
                                   </div>
@@ -723,7 +744,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                     {lang === "en" && metric.labelEn ? metric.labelEn : metric.label}
                                   </span>
                                   <span className="text-xs md:text-sm font-bold text-wine font-serif py-0.5 select-all">
-                                    <MathText text={metric.value} />
+                                    <MathText text={lang === "en" ? metric.valueEn || metric.value : metric.value} />
                                   </span>
                                   {(lang === "en" && metric.noteEn ? metric.noteEn : metric.note) && (
                                     <span className="text-[8.5px] text-stone-600 leading-tight mt-1 font-serif italic border-t border-stone-300/40 pt-1">
@@ -824,7 +845,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
           {/* Left/Top Navigation Sidebar/Tabbar */}
           <nav className={`border-b md:border-b-0 md:border-r border-border-soft bg-frost/25 p-3 md:p-4 flex flex-row md:flex-col justify-between gap-2 md:gap-6 overflow-x-auto md:overflow-y-auto transition-all duration-300 flex-shrink-0 w-full ${sidebarCollapsed ? "md:w-[64px] md:items-center md:px-2" : "md:w-[260px]"
             }`}>
-            <div className="flex flex-row md:flex-col gap-2 md:gap-3 w-full">
+            <div className="grid grid-cols-2 md:flex md:flex-col gap-2 md:gap-3 w-full">
               {/* Collapse Toggle Button */}
               <button
                 onClick={() => {
@@ -853,7 +874,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                     ? "bg-olive border-olive text-white shadow-sm"
                     : "bg-surface/60 border-border-soft/60 hover:bg-surface text-txt-main hover:border-border-soft"
                   } ${sidebarCollapsed ? "md:justify-center md:px-1.5" : ""}`}
-                title={lang === "pt" ? "Projetos" : "Projects"}
+                title={lang === "pt" ? "Projetos técnicos" : "Technical projects"}
               >
                 <div className="flex items-center gap-2 md:gap-3 mx-auto md:mx-0">
                   <svg width="16" height="16" className="w-4 h-4 text-inherit flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
@@ -862,14 +883,14 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                   <div className={`flex flex-col text-left ${sidebarCollapsed ? "md:hidden" : "flex"}`}>
                     <div className="flex items-center gap-1.5">
                       <span className="text-[11px] md:text-xs font-bold leading-tight">
-                        {lang === "pt" ? "Projetos" : "Projects"}
+                        {lang === "pt" ? "Projetos técnicos" : "Technical projects"}
                       </span>
                       <span className="text-[8.5px] font-mono font-extrabold px-1.5 py-0.2 bg-white/20 rounded-full">
                         {projects.length}
                       </span>
                     </div>
                     <span className={`text-[9px] font-medium hidden md:block ${activeDrawer === "projects" ? "text-surface/80" : "text-txt-muted"}`}>
-                      {lang === "pt" ? "Casos de estudo" : "Case studies"}
+                      {lang === "pt" ? "Análises, modelos e ferramentas" : "Analyses, models and tools"}
                     </span>
                   </div>
                 </div>
@@ -895,9 +916,47 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                           }`}
                       >
                         {getProjectIcon(p.id, isSelected ? "text-olive flex-shrink-0" : "text-txt-muted flex-shrink-0")}
-                        <span className="truncate block">
+                        <span className="block min-w-0 whitespace-normal break-words leading-snug">
                           {lang === "en" ? p.shortTitleEn : p.shortTitle}
                         </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Estudos profissionais */}
+              <button
+                id="experience"
+                type="button"
+                onClick={() => {
+                  setActiveDrawer("studies");
+                  setDrawerOpen(false);
+                  if (sidebarCollapsed) setSidebarCollapsed(false);
+                }}
+                className={`text-left p-2.5 md:p-3 rounded-xl transition-soft flex items-center justify-between group border cursor-pointer flex-1 md:flex-initial ${activeDrawer === "studies" ? "bg-wine border-wine text-white shadow-sm" : "bg-surface/60 border-border-soft/60 hover:bg-surface text-txt-main hover:border-border-soft"} ${sidebarCollapsed ? "md:justify-center md:px-1.5" : ""}`}
+                title={lang === "pt" ? "Estudos profissionais" : "Professional studies"}
+                aria-pressed={activeDrawer === "studies"}
+              >
+                <div className="flex items-center gap-2 md:gap-3 mx-auto md:mx-0">
+                  <svg width="16" height="16" className="w-4 h-4 text-inherit flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
+                  <div className={`flex flex-col text-left ${sidebarCollapsed ? "md:hidden" : "flex"}`}>
+                    <span className="text-[11px] md:text-xs font-bold leading-tight">{lang === "pt" ? "Estudos profissionais" : "Professional studies"}</span>
+                    <span className={`text-[9px] font-medium hidden md:block ${activeDrawer === "studies" ? "text-surface/80" : "text-txt-muted"}`}>{lang === "pt" ? "Produto, mercado e consumidores" : "Product, market and consumers"}</span>
+                  </div>
+                </div>
+                {!sidebarCollapsed && <span className="text-xs hidden md:inline">➔</span>}
+              </button>
+
+              {!sidebarCollapsed && activeDrawer === "studies" && (
+                <div className="hidden md:flex flex-col gap-1 pl-2 mt-1 max-h-[220px] overflow-y-auto border-l border-border-soft/60">
+                  {professionalStudies.map((study) => {
+                    const selected = study.id === selectedStudyId;
+                    return (
+                      <button key={study.id} type="button" onClick={() => setSelectedStudyId(study.id)} aria-pressed={selected}
+                        className={`text-left text-xs px-2 py-1.5 rounded-lg transition-soft border-l-2 cursor-pointer flex items-center gap-2 ${selected ? "bg-wine/15 border-wine text-wine font-bold" : "border-transparent hover:bg-surface/80 text-txt-muted font-medium"}`}>
+                        <svg width="16" height="16" className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
+                        <span className="block min-w-0 whitespace-normal break-words leading-snug">{study[lang].title}</span>
                       </button>
                     );
                   })}
@@ -1026,6 +1085,20 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
 
             <div className="flex-1 w-full md:overflow-y-auto pr-1 md:pr-3 min-h-0">
 
+              {activeDrawer === "studies" && (
+                <>
+                  <div className="md:hidden w-full pb-3 mb-4 flex flex-col gap-2 border-b border-border-soft/40">
+                    {professionalStudies.map((study) => (
+                      <button key={study.id} type="button" onClick={() => setSelectedStudyId(study.id)} aria-pressed={study.id === selectedStudyId}
+                        className={`whitespace-normal break-words text-left leading-snug px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${study.id === selectedStudyId ? "bg-wine border-wine text-white shadow-xs" : "bg-surface border-border-soft/60 text-txt-muted hover:text-txt-main"}`}>
+                        {study[lang].title}
+                      </button>
+                    ))}
+                  </div>
+                  <ProfessionalExperience lang={lang} selectedId={selectedStudyId} />
+                </>
+              )}
+
               {/* Mobile Project Selector: Beautiful horizontally scrollable list at the top on mobile */}
               {activeDrawer === "projects" && (
                 <div className="md:hidden w-full overflow-x-auto pb-3 mb-4 flex gap-2 border-b border-border-soft/40 flex-nowrap scrollbar-none">
@@ -1132,9 +1205,9 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex-1 text-center py-1.5 bg-[#4E5F2A] hover:bg-[#5C5E26] !text-[#FAF6EF] font-sans rounded-lg font-bold text-[10.5px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
-                                title={lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English"}
+                                title={currentProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Tradução parcial; partes permanecem em português" : "Partial translation; some content remains in Portuguese") : (lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English")}
                               >
-                                <span>🇺🇸</span> {lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)"} ↗
+                                <span>🇺🇸</span> {currentProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Notebook EN parcial" : "Notebook EN partial") : (lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)")} ↗
                               </a>
                             )}
                           </div>
@@ -1298,7 +1371,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                         {lang === "en" && metric.labelEn ? metric.labelEn : metric.label}
                                       </span>
                                       <span className="text-xs md:text-sm font-bold text-wine font-serif py-1">
-                                        <MathText text={metric.value} />
+                                        <MathText text={lang === "en" ? metric.valueEn || metric.value : metric.value} />
                                       </span>
                                       {(lang === "en" && metric.noteEn ? metric.noteEn : metric.note) && (
                                         <span className="text-[8px] text-txt-muted leading-tight mt-0.5">
@@ -1327,9 +1400,9 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                 {activeSlide.imagePath && (
                                   <div className="border border-border-soft bg-surface p-2.5 rounded-xl shadow-[0_1px_4px_rgba(44,40,34,0.015)] overflow-hidden flex items-center justify-center">
                                     <img
-                                      src={activeSlide.imagePath}
+                                      src={lang === "pt" ? activeSlide.imagePathPt || activeSlide.imagePath : activeSlide.imagePath}
                                       alt={lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title}
-                                      onClick={() => setLightboxImage({ src: activeSlide.imagePath!, title: lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title })}
+                                      onClick={() => setLightboxImage({ src: (lang === "pt" && activeSlide.imagePathPt) || activeSlide.imagePath!, title: lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title })}
                                       className="w-full h-[180px] md:h-[220px] object-contain rounded-lg hover:scale-[1.02] cursor-zoom-in hover:opacity-95 transition-all duration-300"
                                       title={lang === "pt" ? "Clique para ampliar a imagem em tela cheia" : "Click to view full-size image"}
                                     />
@@ -1345,7 +1418,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                         {lang === "en" && activeSlide.metrics[0].labelEn ? activeSlide.metrics[0].labelEn : activeSlide.metrics[0].label}
                                       </span>
                                       <span className="text-lg font-bold text-wine font-serif mb-1">
-                                        <MathText text={activeSlide.metrics[0].value} />
+                                        <MathText text={lang === "en" ? activeSlide.metrics[0].valueEn || activeSlide.metrics[0].value : activeSlide.metrics[0].value} />
                                       </span>
                                       {(lang === "en" && activeSlide.metrics[0].noteEn ? activeSlide.metrics[0].noteEn : activeSlide.metrics[0].note) && (
                                         <span className="text-[8px] text-txt-muted italic font-serif leading-tight">
@@ -1363,9 +1436,9 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                 {activeSlide.imagePath && (
                                   <div className="border border-border-soft bg-surface p-2.5 rounded-xl shadow-[0_1px_4px_rgba(44,40,34,0.015)] overflow-hidden flex items-center justify-center">
                                     <img
-                                      src={activeSlide.imagePath}
+                                      src={lang === "pt" ? activeSlide.imagePathPt || activeSlide.imagePath : activeSlide.imagePath}
                                       alt={lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title}
-                                      onClick={() => setLightboxImage({ src: activeSlide.imagePath!, title: lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title })}
+                                      onClick={() => setLightboxImage({ src: (lang === "pt" && activeSlide.imagePathPt) || activeSlide.imagePath!, title: lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title })}
                                       className="w-full h-[180px] md:h-[240px] object-contain rounded-lg hover:scale-[1.02] cursor-zoom-in hover:opacity-95 transition-all duration-300"
                                       title={lang === "pt" ? "Clique para ampliar a imagem em tela cheia" : "Click to view full-size image"}
                                     />
@@ -1378,7 +1451,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                         {lang === "en" && metric.labelEn ? metric.labelEn : metric.label}
                                       </span>
                                       <span className="text-xs md:text-sm font-bold text-wine font-serif py-0.5">
-                                        <MathText text={metric.value} />
+                                        <MathText text={lang === "en" ? metric.valueEn || metric.value : metric.value} />
                                       </span>
                                       {(lang === "en" && metric.noteEn ? metric.noteEn : metric.note) && (
                                         <span className="text-[8px] text-txt-muted leading-tight mt-0.5">
@@ -1394,10 +1467,11 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                             {activeSlide.layout === "image-three-blocks" && (
                               <div className="flex flex-col gap-3 flex-1 justify-start">
                                 {/* Top Image or Table Section */}
-                                <div className="border border-border-soft bg-surface p-2.5 md:p-3 rounded-xl shadow-[0_1px_4px_rgba(44,40,34,0.015)] overflow-x-auto flex items-center justify-center">
+                                {activeSlide.tableData && <p className="md:hidden text-xs text-txt-muted">{lang === "pt" ? "Deslize a tabela para ver as restantes colunas." : "Scroll the table sideways to see the remaining columns."}</p>}
+                                <div tabIndex={activeSlide.tableData ? 0 : undefined} role={activeSlide.tableData ? "region" : undefined} aria-label={activeSlide.tableData ? (lang === "pt" ? "Tabela de validação, deslocação horizontal" : "Validation table, horizontal scrolling") : undefined} className={`border border-border-soft bg-surface p-2.5 md:p-3 rounded-xl shadow-[0_1px_4px_rgba(44,40,34,0.015)] overflow-x-auto flex items-center ${activeSlide.tableData ? "justify-start" : "justify-center"}`}>
                                   {activeSlide.tableData ? (
-                                    <div className="w-full">
-                                      <div className="flex items-center justify-between mb-2 px-1">
+                                    <div className="w-full min-w-[540px]">
+                                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
                                         <span className="text-xs font-mono font-bold text-wine flex items-center gap-1.5">
                                           📊 {lang === "pt" ? "Matriz de Validação do Algoritmo (1.190 Fragmentos Sintéticos)" : "Algorithm Validation Matrix (1,190 Synthetic Samples)"}
                                         </span>
@@ -1430,9 +1504,9 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                     </div>
                                   ) : activeSlide.imagePath ? (
                                     <img
-                                      src={activeSlide.imagePath}
+                                      src={lang === "pt" ? activeSlide.imagePathPt || activeSlide.imagePath : activeSlide.imagePath}
                                       alt={lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title}
-                                      onClick={() => setLightboxImage({ src: activeSlide.imagePath!, title: lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title })}
+                                      onClick={() => setLightboxImage({ src: (lang === "pt" && activeSlide.imagePathPt) || activeSlide.imagePath!, title: lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title })}
                                       className="w-full h-auto max-h-[340px] md:max-h-[460px] object-contain rounded-lg cursor-zoom-in hover:opacity-95 transition-opacity"
                                       title={lang === "pt" ? "Clique para ampliar a imagem em tela cheia" : "Click to view full-size image"}
                                     />
@@ -1441,8 +1515,14 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                   )}
                                 </div>
 
+                                {(lang === "pt" ? activeSlide.imageNotePt : activeSlide.imageNoteEn) && (
+                                  <p className="text-xs text-txt-muted leading-relaxed">
+                                    {lang === "pt" ? activeSlide.imageNotePt : activeSlide.imageNoteEn}
+                                  </p>
+                                )}
+
                                 {/* Bottom Three Blocks Section */}
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                                <div className="grid grid-cols-1 xl:grid-cols-3 gap-2.5">
                                   {(activeSlide.textBlocks || []).map((block, idx) => (
                                     <div key={idx} className="p-3 bg-frost border border-border-soft/60 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.01)] flex flex-col gap-1 transition-all hover:border-wine/20">
                                       <h5 className="text-[11px] md:text-xs font-extrabold text-wine font-sans flex items-center gap-1.5 leading-tight">
@@ -1473,17 +1553,17 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
 
                             {activeSlide.layout === "interactive-iframe" && (
                               <div className="flex flex-col gap-2 flex-1 h-full min-h-[460px] justify-between">
-                                <div className="flex items-center justify-between px-3 py-1.5 bg-frost border border-border-soft/70 rounded-t-xl text-[10px] font-mono text-txt-muted">
+                                <div className="flex flex-wrap gap-2 items-center justify-between px-3 py-1.5 bg-frost border border-border-soft/70 rounded-t-xl text-[10px] font-mono text-txt-muted">
                                   <div className="flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-terracotta/80"></span>
                                     <span className="w-2 h-2 rounded-full bg-mustard/80"></span>
                                     <span className="w-2 h-2 rounded-full bg-olive/80"></span>
                                     <span className="ml-1.5 font-bold text-wine">
-                                      {lang === "pt" ? "Gráfico Interativo 3D (UMAP + GMM)" : "3D Interactive Plot (UMAP + GMM)"}
+                                      {lang === "pt" ? "Gráfico Interativo 3D (UMAP + GMM)" : "3D Interactive Plot (original comments in Portuguese)"}
                                     </span>
                                   </div>
                                   <a
-                                    href="/reports/quantificador-semantico.html"
+                                    href={lang === "pt" ? "/reports/quantificador-semantico.html" : "/reports/semantic-quantifier-report-en.html"}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-wine font-extrabold hover:text-terracotta hover:underline flex items-center gap-1 text-[10px] uppercase tracking-wider transition-colors"
@@ -1491,16 +1571,17 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                     {lang === "pt" ? "Abrir Relatório Completo ↗" : "Open Full Report ↗"}
                                   </a>
                                 </div>
-                                <div className="border border-border-soft bg-white rounded-b-xl overflow-hidden flex-1 shadow-[0_1px_4px_rgba(44,40,34,0.015)] relative h-[420px] md:h-[460px]">
+                                <p className="md:hidden text-xs text-txt-muted px-1">{lang === "pt" ? "Para explorar este gráfico 3D com maior detalhe, recomendamos um computador." : "For a more detailed view of this 3D chart, we recommend using a computer."}</p>
+                                <div className="border border-border-soft bg-white rounded-b-xl overflow-hidden shadow-[0_1px_4px_rgba(44,40,34,0.015)] relative h-[900px] md:h-[700px]">
                                   {activeSlide.iframePath ? (
                                     <iframe
-                                      src={activeSlide.iframePath}
+                                      src={lang === "en" ? activeSlide.iframePathEn || activeSlide.iframePath : activeSlide.iframePath}
                                       title={lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title}
                                       className="w-full h-full border-0"
                                       loading="lazy"
                                     />
                                   ) : (
-                                    <div className="p-4 text-center text-txt-muted text-xs">Relatório indisponível.</div>
+                                    <div className="p-4 text-center text-txt-muted text-xs">{lang === "pt" ? "Relatório indisponível." : "Report unavailable."}</div>
                                   )}
                                 </div>
                               </div>
@@ -1510,7 +1591,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                               <div className="border border-border-soft bg-surface p-4 rounded-xl shadow-[0_1px_4px_rgba(44,40,34,0.015)]">
                                 {activeSlide.imagePath ? (
                                   <img
-                                    src={activeSlide.imagePath}
+                                    src={lang === "pt" ? activeSlide.imagePathPt || activeSlide.imagePath : activeSlide.imagePath}
                                     alt={lang === "en" && activeSlide.titleEn ? activeSlide.titleEn : activeSlide.title}
                                     className="w-full h-auto max-h-[300px] object-contain rounded-lg"
                                   />
@@ -1563,7 +1644,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                       {currentCompetency.relatedProjectIds && currentCompetency.relatedProjectIds.length > 0 && (
                         <div className="border-t border-border-soft/60 pt-3 flex flex-col gap-2">
                           <span className="font-mono text-[9.5px] font-extrabold text-txt-muted uppercase tracking-wider block">
-                            📂 {lang === "pt" ? "Estudos de Caso Aplicados no Portfólio:" : "Applied Case Studies in Portfolio:"}
+                            📂 {lang === "pt" ? "Projetos técnicos relacionados:" : "Related technical projects:"}
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             {projects
@@ -1590,6 +1671,24 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                   </span>
                                 </button>
                               ))}
+                          </div>
+                        </div>
+                      )}
+                      {(currentCompetency.relatedStudyIds?.length ?? 0) > 0 && (
+                        <div className="border-t border-border-soft/60 pt-3 flex flex-col gap-2">
+                          <span className="font-mono text-[9.5px] font-extrabold text-txt-muted uppercase tracking-wider block">
+                            {lang === "pt" ? "Estudos profissionais relacionados:" : "Related professional studies:"}
+                          </span>
+                          <p className="text-xs text-txt-muted leading-relaxed">
+                            {lang === "pt" ? "Relacionados com esta área; consulte cada estudo para conhecer o contributo e os métodos utilizados." : "Related to this area; see each study for the contribution and methods used."}
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {professionalStudies.filter((study) => currentCompetency.relatedStudyIds?.includes(study.id)).map((study) => (
+                              <button key={study.id} type="button" onClick={() => { setSelectedStudyId(study.id); setActiveDrawer("studies"); }} className="text-left p-3 rounded-xl border border-border-soft/80 bg-surface hover:bg-frost hover:border-wine/40 transition-all flex items-center justify-between gap-2.5 cursor-pointer shadow-xs group">
+                                <span className="text-xs font-bold text-wine group-hover:text-terracotta transition-colors leading-snug">{study[lang].title}</span>
+                                <span aria-hidden="true" className="text-xs text-wine font-bold group-hover:translate-x-0.5 transition-transform flex-shrink-0">➔</span>
+                              </button>
+                            ))}
                           </div>
                         </div>
                       )}
@@ -1646,8 +1745,8 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                       </h3>
                       <p className="text-xs md:text-sm text-txt-muted mt-1 leading-relaxed">
                         {lang === "pt"
-                          ? "Selecione uma ferramenta da stack para ler notas práticas de uso profissional."
-                          : "Select a tool from the stack to read practical notes on professional use."}
+                          ? "Selecione uma ferramenta para conhecer as suas aplicações."
+                          : "Select a tool to explore its applications."}
                       </p>
                     </div>
                     <div className="space-y-4 md:max-h-[380px] md:overflow-y-auto pr-2">
@@ -1668,7 +1767,7 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                       : "bg-surface/50 border-border-soft/40 hover:bg-surface text-txt-main"
                                     }`}
                                 >
-                                  {item.name}
+                                  {lang === "en" ? item.nameEn || item.name : item.name}
                                 </button>
                               );
                             })}
@@ -1690,20 +1789,28 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                       {getStackCategory(currentStackItem)}
                     </span>
                     <h4 className="text-2xl md:text-3xl font-bold text-olive font-serif mb-4">
-                      {currentStackItem.name}
+                      {lang === "en" ? currentStackItem.nameEn || currentStackItem.name : currentStackItem.name}
                     </h4>
                     <div className="bg-surface/60 p-4 border border-border-soft/40 rounded-xl max-w-sm">
                       <span className="text-[10px] uppercase font-mono font-bold text-txt-muted block mb-1">
-                        {lang === "pt" ? "Nota Prática" : "Practical Note"}
+                        {lang === "pt" ? "Como utilizo" : "How I use it"}
                       </span>
                       <p className="text-sm md:text-base text-txt-main leading-relaxed italic">
-                        "{lang === "en" ? currentStackItem.noteEn : currentStackItem.note}"
+                        {lang === "en" ? currentStackItem.noteEn : currentStackItem.note}
                       </p>
                     </div>
                   </div>
                 </div>
               )}
             </div>
+
+            {activeDrawer === "studies" && (
+              <div className="mt-6 md:mt-8 pt-4 border-t border-border-soft/30 flex items-center justify-center gap-6">
+                <button type="button" title={lang === "pt" ? "Estudo anterior" : "Previous study"} aria-label={lang === "pt" ? "Estudo anterior" : "Previous study"} onClick={() => setSelectedStudyId(professionalStudies[(professionalStudies.findIndex((s) => s.id === selectedStudyId) + professionalStudies.length - 1) % professionalStudies.length].id)} className="w-8 h-8 rounded-full border border-border-soft/85 bg-surface hover:bg-wine hover:text-white transition-soft flex items-center justify-center text-xs font-bold text-txt-main shadow-xs cursor-pointer">◀</button>
+                <div className="flex gap-2.5">{professionalStudies.map((study) => <button key={study.id} type="button" onClick={() => setSelectedStudyId(study.id)} aria-label={study[lang].title} aria-current={study.id === selectedStudyId ? "true" : undefined} className={`w-2.5 h-2.5 rounded-full transition-soft cursor-pointer ${study.id === selectedStudyId ? "bg-wine scale-110" : "bg-border-soft hover:bg-brown/65"}`} />)}</div>
+                <button type="button" title={lang === "pt" ? "Próximo estudo" : "Next study"} aria-label={lang === "pt" ? "Próximo estudo" : "Next study"} onClick={() => setSelectedStudyId(professionalStudies[(professionalStudies.findIndex((s) => s.id === selectedStudyId) + 1) % professionalStudies.length].id)} className="w-8 h-8 rounded-full border border-border-soft/85 bg-surface hover:bg-wine hover:text-white transition-soft flex items-center justify-center text-xs font-bold text-txt-main shadow-xs cursor-pointer">▶</button>
+              </div>
+            )}
 
             {/* Carousel Slider Controls (Only visible in projects mode) */}
             {activeDrawer === "projects" && (
@@ -1784,9 +1891,12 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
 
       {/* Fullscreen Image Lightbox Modal */}
       {lightboxImage && (
-        <div 
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 md:p-6 animate-fadeIn"
           onClick={() => setLightboxImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.title || (lang === "pt" ? "Imagem ampliada" : "Expanded image")}
         >
           <div 
             className="relative max-w-6xl max-h-[92vh] w-full flex flex-col items-center justify-center bg-[#FAF6EF] border border-[#D5C29D] rounded-2xl shadow-2xl p-3 md:p-4 overflow-hidden"
@@ -1797,7 +1907,10 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
               <span className="font-serif font-bold text-wine text-xs md:text-sm truncate max-w-[70%]">
                 {lightboxImage.title || (lang === "pt" ? "Visualização em Alta Resolução" : "High-Resolution Preview")}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 md:gap-2 shrink-0">
+                <button type="button" onClick={() => setImageZoom((z) => Math.max(1, z - 1))} disabled={imageZoom === 1} aria-label={lang === "pt" ? "Reduzir imagem" : "Zoom out"} className="w-8 h-8 rounded-lg bg-stone-200 text-stone-700 font-bold disabled:opacity-40">−</button>
+                <span className="text-[10px] font-mono" aria-live="polite">{imageZoom * 100}%</span>
+                <button type="button" onClick={() => setImageZoom((z) => Math.min(3, z + 1))} disabled={imageZoom === 3} aria-label={lang === "pt" ? "Ampliar imagem" : "Zoom in"} className="w-8 h-8 rounded-lg bg-stone-200 text-stone-700 font-bold disabled:opacity-40">+</button>
                 <a
                   href={lightboxImage.src}
                   target="_blank"
@@ -1817,12 +1930,17 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
               </div>
             </div>
 
+            <p className="md:hidden text-[11px] leading-snug text-stone-700 self-start mb-2">
+              {lang === "pt" ? "Amplie e deslize para ver os detalhes. Para uma melhor experiência, abra numa nova aba ou use um computador." : "Zoom in and scroll to see details. For the best experience, open in a new tab or use a computer."}
+            </p>
+
             {/* Image container */}
-            <div className="overflow-auto max-h-[calc(92vh-60px)] w-full flex items-center justify-center rounded-xl bg-white/40 p-1">
+            <div className="overflow-auto max-h-[calc(92vh-140px)] md:max-h-[calc(92vh-60px)] w-full rounded-xl bg-white/40 p-1" tabIndex={0} aria-label={lang === "pt" ? "Área do gráfico, deslize para percorrer" : "Chart area, scroll to explore"}>
               <img
                 src={lightboxImage.src}
                 alt={lightboxImage.title || "Expanded image"}
-                className="max-w-full max-h-[calc(88vh-70px)] w-auto h-auto object-contain rounded-lg shadow-sm"
+                className="block rounded-lg shadow-sm"
+                style={imageZoom === 1 ? { maxWidth: "100%", maxHeight: "calc(88vh - 140px)", width: "auto", height: "auto", margin: "0 auto" } : { width: `${imageZoom * 100}%`, maxWidth: "none", height: "auto" }}
               />
             </div>
           </div>

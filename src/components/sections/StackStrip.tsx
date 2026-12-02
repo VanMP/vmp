@@ -10,7 +10,7 @@ export default function StackStrip({ lang = "pt" }: StackStripProps) {
     "Pandas", "NumPy", "SciPy", "Scikit-learn", "Statsmodels", "Prophet", 
     "Tidyverse", "dplyr", "tidyr", "ggplot2", "lme4", "survival", "forecast / fable", 
     "XGBoost", "LightGBM", "spaCy", "NLTK", "Transformers", "PyMC / Stan", 
-    "DuckDB", "PostgreSQL", "Databricks", "Jupyter", "Quarto", "Bancos Não Estruturados (NoSQL)"
+    "DuckDB", "PostgreSQL", "Databricks", "Jupyter", "Quarto", lang === "pt" ? "Bancos Não Estruturados (NoSQL)" : "Unstructured Databases (NoSQL)"
   ];
 
   return (
@@ -33,7 +33,7 @@ export default function StackStrip({ lang = "pt" }: StackStripProps) {
       </div>
 
       {/* Scrolling Strip Container */}
-      <div className="border border-border-soft bg-frost py-2 rounded-xl shadow-[0_1px_3px_rgba(44,40,34,0.01)] marquee-container select-none text-[11px] md:text-xs font-medium tracking-wide text-txt-main font-sans">
+      <div tabIndex={0} className="border border-border-soft bg-frost py-2 rounded-xl shadow-[0_1px_3px_rgba(44,40,34,0.01)] marquee-container select-none text-[11px] md:text-xs font-medium tracking-wide text-txt-main font-sans">
         <div className="marquee-track marquee-track-stacks flex items-center gap-12 pr-12">
           {tools.map((tool, idx) => (
             <span key={`${tool}-${idx}`} className="flex-shrink-0 flex items-center gap-3.5">

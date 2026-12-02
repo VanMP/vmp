@@ -2,6 +2,7 @@ export type ProjectMetric = {
   label: string;
   labelEn?: string;
   value: string;
+  valueEn?: string;
   note?: string;
   noteEn?: string;
 };
@@ -34,7 +35,11 @@ export type ProjectSlide = {
   title?: string;
   titleEn?: string;
   imagePath?: string;
+  imagePathPt?: string;
+  imageNotePt?: string;
+  imageNoteEn?: string;
   iframePath?: string;
+  iframePathEn?: string;
   visualType?: "ab-bars" | "time-series" | "survival" | "pricing" | "matrix" | "nlp-flow" | "rag-pipeline";
   text?: string;
   textEn?: string;
@@ -88,7 +93,7 @@ export const projects: Project[] = [
     summary: "Validação experimental e benchmark do algoritmo de agrupamento vetorial e rotulagem semântica que constitui o motor de inteligência de texto do Quantificador Semântico. Avalia a precisão da pipeline (BERT Multilíngue, UMAP, GMM e Llama 3.1 local) em um dataset de estresse pré-rotulado antes de sua integração na aplicação Streamlit.",
     summaryEn: "Experimental validation and benchmark of the vector clustering and semantic labeling algorithm that powers the Semantic Quantifier engine. Evaluates pipeline precision (Multilingual BERT, UMAP, GMM, local Llama 3.1) on a pre-labeled stress dataset prior to Streamlit app integration.",
     problem: "Análise e quantificação de textos não estruturados e sem categorias pré-definidas. Para validar o desempenho do algoritmo antes da aplicação prática, utilizou-se um dataset de estresse sintético focado em gestão municipal (contendo 15% de ruído/spam e 25% de frases vagas sem palavras-chave), cenário onde classificadores tradicionais falham em capturar contexto e a leitura manual é inviável.",
-    problemEn: "Analysis and quantification of unstructured text without pre-defined categories. A synthetic stress dataset focused on municipal management (containing 15% noise/spam and 25% implicit statements) was used to validate algorithm performance prior to practical deployment.",
+    problemEn: "Analysis and quantification of unstructured text without predefined categories. To validate the algorithm before practical use, a synthetic stress dataset focused on municipal management was used, containing 15% noise/spam and 25% vague statements without keywords. In this scenario, traditional classifiers struggle to capture context and manual review is impractical.",
     methods: ["Processamento de Linguagem Natural", "Embeddings multilíngues", "Redução de dimensionalidade", "Modelagem por Mistura de Gaussianas", "Agentes e LLMs locais", "Métricas de validação"],
     methodsEn: ["Natural Language Processing", "Multilingual Embeddings", "Dimensionality Reduction", "Gaussian Mixture Modeling", "Local LLMs & Agents", "Validation Metrics"],
     applications: ["Clusterização Não Categórica", "Quantificação de Opinião Pública", "Filtro de Ruído & Off-Topic", "Rotulagem Semântica por LLM"],
@@ -97,11 +102,11 @@ export const projects: Project[] = [
     techniquesEn: ["Multilingual BERT Embeddings (MiniLM-L12-v2)", "Dimensionality Reduction (UMAP)", "Gaussian Mixture Models (GMM)", "Local Llama 3.1 Labeling", "Validation Metrics (ARI/F1-Score)"],
     tools: ["Python", "Sentence-Transformers", "UMAP", "Scikit-Learn", "Ollama (Llama 3.1)", "Plotly", "HTML/CSS"],
     metrics: [
-      { label: "Acurácia Global", labelEn: "Global Accuracy", value: "78,6%", note: "Pós-Refinamento", noteEn: "Post-Refinement" },
-      { label: "Weighted F1-Score", labelEn: "Weighted F1-Score", value: "78,7%", note: "Macro F1 de 72,9%", noteEn: "Macro F1 72.9%" },
-      { label: "Erro de Prevalência", labelEn: "Prevalence Error", value: "±2,16%", note: "Desvio Médio de Voto", noteEn: "Mean Margin Error" },
-      { label: "Precisão em Ruído", labelEn: "Spam Precision", value: "88,9%", note: "180 amostras salvas", noteEn: "180 samples saved" },
-      { label: "Índice ARI", labelEn: "ARI Index", value: "0,6091", note: "Separabilidade Rand", noteEn: "Rand Separability" }
+      { label: "Acurácia Global", labelEn: "Global Accuracy", value: "78,6%", valueEn: "78.6%", note: "Pós-Refinamento", noteEn: "Post-Refinement" },
+      { label: "Weighted F1-Score", labelEn: "Weighted F1-Score", value: "78,7%", valueEn: "78.7%", note: "Macro F1 de 72,9%", noteEn: "Macro F1 72.9%" },
+      { label: "Erro de Prevalência", labelEn: "Prevalence Error", value: "±2,16%", valueEn: "±2.16%", note: "Desvio Médio de Voto", noteEn: "Mean Margin Error" },
+      { label: "Precisão em Ruído", labelEn: "Spam Precision", value: "88,9%", valueEn: "88.9%", note: "180 amostras salvas", noteEn: "180 samples saved" },
+      { label: "Índice ARI", labelEn: "ARI Index", value: "0,6091", valueEn: "0.6091", note: "Separabilidade Rand", noteEn: "Rand Separability" }
     ],
     outcome: "O algoritmo de agrupamento vetorial demonstrou alta precisão ao classificar 1.190 fragmentos com acurácia de 78,6% e erro de prevalência de apenas ±2,16%, isolando com 88,9% de precisão as amostras de ruído e mapeando a estrutura vetorial em 3D.",
     outcomeEn: "The vector clustering algorithm demonstrated high precision in classifying 1,190 text fragments with 78.6% accuracy and ±2.16% prevalence error, isolating noise with 88.9% precision and mapping 3D vector space.",
@@ -114,7 +119,8 @@ export const projects: Project[] = [
         layout: "interactive-iframe",
         title: "Projeção Espacial 3D de Opiniões (UMAP + GMM)",
         titleEn: "3D Spatial Opinion Projection (UMAP + GMM)",
-        iframePath: "/reports/quantificador-semantico-plot.html"
+        iframePath: "/reports/quantificador-semantico-plot.html",
+        iframePathEn: "/reports/semantic-quantifier-plot-en.html"
       },
       {
         id: "quantificador-slide-2",
@@ -216,8 +222,8 @@ export const projects: Project[] = [
     categoryEn: "App Engineering & AI",
     summary: "Interface interativa no-code desenvolvida em Streamlit para operacionalizar a pipeline de clusterização semântica, permitindo ingestão de qualquer dataset em CSV, parametrização dinâmica de modelos e geração automatizada de relatórios 3D.",
     summaryEn: "Interactive no-code Streamlit interface to operationalize the semantic clustering pipeline, supporting any CSV dataset ingestion, dynamic model parameter tuning, and automated 3D report generation.",
-    problem: "Para operar a pipeline de inteligência de texto no dia a dia sem depender de código ou scripts Python manuais, desenvolveu-se uma ferramenta em Streamlit que permite a qualquer usuário carregar sua própria base em CSV, configurar os parâmetros semânticos (embeddings, UMAP, GMM e prompt do Llama 3.1) e obter a quantificação executiva em segundos.",
-    problemEn: "To run the text intelligence pipeline daily without relying on manual Python scripts, a Streamlit tool was created allowing users to upload any CSV dataset, adjust parameters, and get executive 3D reports in seconds.",
+    problem: "Como tornar uma pipeline de análise de texto acessível através de uma interface, sem exigir a execução manual de scripts Python? A aplicação permite carregar dados em CSV, selecionar uma coluna de texto e configurar parâmetros de embeddings, UMAP, GMM e Llama 3.1.",
+    problemEn: "How can a text analysis pipeline be made accessible through an interface without manually running Python scripts? The application supports CSV input, text-column selection and adjustment of embeddings, UMAP, GMM and Llama 3.1 parameters.",
     methods: ["Engenharia de Software em IA", "Desenvolvimento de Aplicações Web", "Streamlit", "Automação de Pipelines", "Execução On-Premise", "Visualização Interativa"],
     methodsEn: ["AI Software Engineering", "Web Application Development", "Streamlit", "Pipeline Automation", "On-Premise Execution", "Interactive Visualization"],
     applications: ["Software de Inteligência de Texto", "Automação de Workflow de IA", "Interface No-Code para Data Science", "Análise Agnóstica de CSVs"],
@@ -226,10 +232,10 @@ export const projects: Project[] = [
     techniquesEn: ["Interactive UI with Streamlit", "Dynamic CSV Ingestion", "Local Ollama Integration", "Autonomous HTML Report Generation", "Model Parameter Tuning"],
     tools: ["Streamlit", "Python", "Ollama (Llama 3.1)", "Plotly", "Pandas", "Sentence-Transformers"],
     metrics: [
-      { label: "Ingestão de Dados", labelEn: "Data Ingestion", value: "CSV Genérico", note: "Qualquer dataset", noteEn: "Any CSV dataset" },
+      { label: "Ingestão de Dados", labelEn: "Data Ingestion", value: "CSV Genérico", valueEn: "Generic CSV", note: "Qualquer dataset", noteEn: "Any CSV dataset" },
       { label: "Execução de Pipeline", labelEn: "Pipeline Execution", value: "100% On-Premise", note: "Sem API paga", noteEn: "No paid API" },
       { label: "Geração de Relatório", labelEn: "Report Generation", value: "HTML 3D", note: "Exportação em 1 clique", noteEn: "1-click export" },
-      { label: "Facilidade de Uso", labelEn: "Ease of Use", value: "Interface No-Code", note: "Uso intuitivo", noteEn: "Intuitive UI" }
+      { label: "Facilidade de Uso", labelEn: "Ease of Use", value: "Interface No-Code", valueEn: "No-Code Interface", note: "Uso intuitivo", noteEn: "Intuitive UI" }
     ],
     outcome: "A aplicação em Streamlit transformou uma rotina técnica complexa de PLN e agrupamento probabilístico em um software acessível de 1 clique, capacitando equipes a carregar dados qualitativos não estruturados e extrair relatórios executivos em tempo real.",
     outcomeEn: "The Streamlit application transformed a complex NLP and probabilistic clustering routine into an accessible 1-click software, enabling teams to upload unstructured qualitative data and generate executive reports in real time.",
@@ -276,8 +282,8 @@ export const projects: Project[] = [
     categoryEn: "Experimentation",
     summary: "Projeção de lucro esperado e análise de risco financeiro sobre alternativas de promoção para a Black Friday de um e-commerce.",
     summaryEn: "Expected profit projection and financial risk analysis on promotional alternatives for an e-commerce Black Friday.",
-    problem: "Faltando dois meses para a Black Friday, o e-commerce precisava definir a estratégia de anúncios para uma base de 100 mil usuários, escolhendo entre duas opções: Campanha A (conversão maior, margem menor) e Campanha B (conversão menor, margem maior).\n\nA Análise frequentista comum foi inconclusiva, com um p-valor de 0.18. Neste projeto, criei um material para apoiar a decisão pela campanha mais vantajosa, utilizando modelagem Bayesiana e simulações de Monte Carlo para quantificar o risco financeiro exato de cada decisão, transformando incerteza em lucro esperado real.",
-    problemEn: "Two months before Black Friday, the e-commerce needed to define the ad strategy for a base of 100,000 users, choosing between two options: Campaign A (higher conversion, lower margin) and Campaign B (lower conversion, higher margin).\n\nThe standard frequentist analysis was inconclusive, with a p-value of 0.18. In this project, I created material to support the decision for the most advantageous campaign, using Bayesian modeling and Monte Carlo simulations to quantify the exact financial risk of each decision, transforming uncertainty into actual expected profit.",
+    problem: "Faltando dois meses para a Black Friday, o e-commerce precisava definir a estratégia de anúncios para uma base de 100 mil usuários, escolhendo entre duas opções: Campanha A (conversão maior, margem menor) e Campanha B (conversão menor, margem maior).\n\nA análise frequentista foi inconclusiva, com um p-valor de 0.18. Neste projeto, a modelação bayesiana e as simulações de Monte Carlo apoiam a comparação do lucro esperado e do risco financeiro estimado, sujeitos aos pressupostos do modelo.",
+    problemEn: "Two months before Black Friday, the e-commerce needed to define the ad strategy for a base of 100,000 users, choosing between two options: Campaign A (higher conversion, lower margin) and Campaign B (lower conversion, higher margin).\n\nThe frequentist analysis was inconclusive, with a p-value of 0.18. In this project, Bayesian modelling and Monte Carlo simulations support a comparison of expected profit and estimated financial risk, subject to the model assumptions.",
     methods: ["Testes A/B", "Eventos raros", "Inferência bayesiana", "Teste Z", "Intervalos de credibilidade", "Projeção de lucro"],
     methodsEn: ["A/B Testing", "Rare Events", "Bayesian Inference", "Z-Test", "Credible Intervals", "Profit Projection"],
     applications: ["Testes A/B", "Modelagem de eventos raros", "Otimização de margem de lucro", "Análise de risco financeiro"],
@@ -286,12 +292,12 @@ export const projects: Project[] = [
     techniquesEn: ["Bayesian Inference", "Beta-Binomial Conjugate Distribution", "Monte Carlo Simulation", "Relative Lift Distribution", "Expected Collective Profit", "Expected Loss Function (Risk Analysis)"],
     tools: ["R", "Python", "NumPy", "Pandas", "SciPy (stats)", "Seaborn", "LaTeX"],
     metrics: [
-      { label: "Conversão A", labelEn: "Conversion A", value: "2,04%", note: "Desconto direto", noteEn: "Direct discount" },
-      { label: "Conversão B", labelEn: "Conversion B", value: "1,68%", note: "Pacote promocional", noteEn: "Bundle" },
-      { label: "p-valor", labelEn: "p-value", value: "0,1828", note: "Frequentista", noteEn: "Frequentist" },
-      { label: "P(A > B)", labelEn: "P(A > B)", value: "90,9%", note: "Probabilidade Bayesiana", noteEn: "Bayesian Probability" },
-      { label: "Lucro esperado A", labelEn: "Expected profit A", value: "R$ 3.876,00" },
-      { label: "Lucro esperado B", labelEn: "Expected profit B", value: "R$ 3.192,00" }
+      { label: "Conversão A", labelEn: "Conversion A", value: "2,04%", valueEn: "2.04%", note: "Desconto direto", noteEn: "Direct discount" },
+      { label: "Conversão B", labelEn: "Conversion B", value: "1,68%", valueEn: "1.68%", note: "Pacote promocional", noteEn: "Bundle" },
+      { label: "p-valor", labelEn: "p-value", value: "0,1828", valueEn: "0.1828", note: "Frequentista", noteEn: "Frequentist" },
+      { label: "P(A > B)", labelEn: "P(A > B)", value: "90,9%", valueEn: "90.9%", note: "Probabilidade Bayesiana", noteEn: "Bayesian Probability" },
+      { label: "Lucro esperado A", labelEn: "Expected profit A", value: "R$ 3.876,00", valueEn: "R$ 3,876.00" },
+      { label: "Lucro esperado B", labelEn: "Expected profit B", value: "R$ 3.192,00", valueEn: "R$ 3,192.00" }
     ],
     outcome: "A modelagem bayesiana calculou uma probabilidade de 90,9% de superioridade para a mecânica A, oferecendo suporte quantitativo para o lançamento da promoção mesmo diante de um p-valor frequentista estatisticamente inconclusivo para o tamanho amostral acumulado.",
     outcomeEn: "Bayesian modeling calculated a 90.9% probability of superiority for promotion strategy A, providing quantitative support for the rollout even with a frequentist p-value that remained statistically inconclusive due to current sample size limitations.",
@@ -304,7 +310,9 @@ export const projects: Project[] = [
         layout: "image-three-blocks",
         title: "Distribuições Posteriori e Risco de Decisão",
         titleEn: "Posterior Distributions & Decision Risk",
-        imagePath: "/images/ab_test_plots.png",
+        imagePath: "/images/ab_test_plots_en.svg",
+        imagePathPt: "/images/ab_test_plots.png",
+        imageNoteEn: "Mean labels within the plot remain in Portuguese: ‘Média A’ and ‘Média B’ mean ‘Mean A’ and ‘Mean B’. Currency: Brazilian real (R$).",
         textBlocks: [
           {
             title: "⚡ Maior Conversão",
@@ -348,8 +356,8 @@ export const projects: Project[] = [
     techniquesEn: ["Choice-Based Conjoint (CBC)", "D-Optimal Design", "McFadden Conditional Logit", "EM Estimator with L2 Regularization", "L-BFGS-B Solver under Markup Bounds", "Softmax Choice Simulation with Opt-Out", "Combinatorial SKU Scanning"],
     tools: ["Python", "SciPy (optimize)", "Pandas", "NumPy", "Statsmodels", "Matplotlib / Seaborn", "Streamlit"],
     metrics: [
-      { label: "Crescimento no Lucro", labelEn: "Profit Growth", value: "+17,0%", note: "+R$ 13,74M/mês (L-BFGS-B)", noteEn: "+R$ 13.74M/mo (L-BFGS-B)" },
-      { label: "Retenção com 8 SKUs", labelEn: "8-SKU Retention", value: "97,7%", note: "-33% complexidade operacional", noteEn: "-33% operational complexity" },
+      { label: "Crescimento no Lucro", labelEn: "Profit Growth", value: "+17,0%", valueEn: "+17.0%", note: "+R$ 13,74M/mês (L-BFGS-B)", noteEn: "+R$ 13.74M/mo (L-BFGS-B)" },
+      { label: "Retenção com 8 SKUs", labelEn: "8-SKU Retention", value: "97,7%", valueEn: "97.7%", note: "-33% complexidade operacional", noteEn: "-33% operational complexity" },
       { label: "Painel Amostral", labelEn: "Survey Panel", value: "N = 420", note: "Desenho D-Optimal", noteEn: "D-Optimal design" },
       { label: "Segmentação Latente", labelEn: "Latent Segments", value: "2 Classes", note: "Entusiastas vs. Pragmáticos", noteEn: "Enthusiasts vs. Pragmatists" }
     ],
@@ -369,6 +377,8 @@ export const projects: Project[] = [
         title: "Transição por SKU: Preço vs. Market Share vs. Lucro Estimado",
         titleEn: "SKU-Level Transition: Price vs Market Share vs Monthly Profit",
         imagePath: "/images/conjoint_results_table.png",
+        imagePathPt: "/images/conjoint_results_table_pt.svg",
+        imageNotePt: "A figura compara preço, quota simulada e lucro estimado por produto. A moeda indicada é USD.",
         textBlocks: [
           {
             title: "💰 Salto de +17,0% no Lucro Líquido",
@@ -396,6 +406,8 @@ export const projects: Project[] = [
         title: "Segmentação por Classes Latentes & Disposição a Pagar (WTP)",
         titleEn: "Latent Class Segmentation & Willingness to Pay (WTP)",
         imagePath: "/images/conjoint_wtp_segment.png",
+        imagePathPt: "/images/conjoint_wtp_segment_pt.svg",
+        imageNotePt: "A figura indica valores em USD. Os rótulos de tamanho repetem-se na imagem original; subsistem divergências entre versões dos resultados, ainda em investigação.",
         textBlocks: [
           {
             title: "👥 2 Segmentos Comportamentais Claros",
@@ -406,8 +418,8 @@ export const projects: Project[] = [
           {
             title: "💵 Quantificação de Disposição a Pagar (WTP)",
             titleEn: "💵 Willingness to Pay (WTP) Quantification",
-            text: "O valor monetário percebido por atributo revelou que o Segmento A aceita pagar até R$ 2.424 a mais pelo \"burger artesanal\" e R$ 1.258 pelo \"milkshake\", viabilizando estratégias de precificação premium sem risco de perda de share.",
-            textEn: "Perceived monetary attribute valuation showed Segment A is willing to pay up to R$ 2,424 more for \"artisan burger\" and R$ 1,258 for \"gourmet shake\", enabling premium pricing without share erosion."
+            text: "A estimativa de valor monetário por atributo apresenta R$ 2.424 para o \"burger artesanal\" e R$ 1.258 para o \"milkshake\" no Segmento A. Estes valores são estimativas do modelo e não garantem a manutenção da quota de mercado.",
+            textEn: "The estimated monetary value by attribute presents R$ 2,424 for the \"artisan burger\" and R$ 1,258 for the \"gourmet shake\" in Segment A. These are model estimates and do not guarantee market share retention."
           },
           {
             title: "📊 Eliminação do Viés Médio",
@@ -423,6 +435,7 @@ export const projects: Project[] = [
         title: "Otimização Combinatória de Assortment (Purga de SKUs)",
         titleEn: "Combinatorial Assortment Optimization (SKU Pruning)",
         imagePath: "/images/conjoint_sku_pruning.png",
+        imagePathPt: "/images/conjoint_sku_pruning_pt.png",
         textBlocks: [
           {
             title: "✂️ 99,88% de Retenção com -1 SKU",
@@ -450,6 +463,7 @@ export const projects: Project[] = [
         title: "Matriz Estratégica de Precificação e Portfólio (108 Combinações)",
         titleEn: "Strategic Pricing & Portfolio Matrix (108 Viable Combinations)",
         imagePath: "/images/conjoint_full_matrix.png",
+        imagePathPt: "/images/conjoint_full_matrix_pt.png",
         textBlocks: [
           {
             title: "⭐ Mapeamento de 4 Quadrantes",
@@ -477,6 +491,8 @@ export const projects: Project[] = [
         title: "Simulador de Prateleira Interativo (Ferramenta de Apoio à Decisão)",
         titleEn: "Interactive Shelf Simulator (Decision Support Software)",
         imagePath: "/images/conjoint_shelf_simulator.png",
+        imagePathPt: "/images/conjoint_shelf_simulator_pt.svg",
+        imageNotePt: "Captura da interface em inglês com alguns rótulos traduzidos para facilitar a leitura; não é uma captura da aplicação em português. Os valores apresentados são os da imagem original.",
         textBlocks: [
           {
             title: "🎛️ Simulação em Tempo Real",
@@ -532,11 +548,11 @@ export const projects: Project[] = [
     ],
     tools: ["Python", "Statsmodels", "SciPy (stats)", "NumPy", "Pandas", "Scikit-Learn", "Matplotlib / Seaborn"],
     metrics: [
-      { label: "Colapso do Beta (Δβ)", labelEn: "Beta Collapse (Δβ)", value: "Δβ = 0,748", note: "IC 95%: [0,561 a 1,007]", noteEn: "95% CI: [0.561 to 1.007]" },
-      { label: "Significância Bootstrap", labelEn: "Bootstrap p-value", value: "p < 0,0001", note: "B = 1.000 replicações", noteEn: "B = 1,000 replications" },
+      { label: "Colapso do Beta (Δβ)", labelEn: "Beta Collapse (Δβ)", value: "Δβ = 0,748", valueEn: "Δβ = 0.748", note: "IC 95%: [0,561 a 1,007]", noteEn: "95% CI: [0.561 to 1.007]" },
+      { label: "Significância Bootstrap", labelEn: "Bootstrap p-value", value: "p < 0,0001", valueEn: "p < 0.0001", note: "B = 1.000 replicações", noteEn: "B = 1,000 replications" },
       { label: "Dominância Macro (Shapley)", labelEn: "Shapley Dominance", value: "55% | 37% | 8%", note: "Pull 55% • Mooring 37% • Push 8%", noteEn: "Pull 55% • Mooring 37% • Push 8%" },
-      { label: "Discriminação (AUC-ROC)", labelEn: "AUC-ROC Discrimination", value: "AUC = 0,788", note: "McFadden R²: 19,0%", noteEn: "McFadden R²: 19.0%" },
-      { label: "Drivers Granulares", labelEn: "Granular Drivers", value: "20 Itens", note: "Logit Bivariado Controlado", noteEn: "Covariate-Adjusted Logit" }
+      { label: "Discriminação (AUC-ROC)", labelEn: "AUC-ROC Discrimination", value: "AUC = 0,788", valueEn: "AUC = 0.788", note: "McFadden R²: 19,0%", noteEn: "McFadden R²: 19.0%" },
+      { label: "Drivers Granulares", labelEn: "Granular Drivers", value: "20 Itens", valueEn: "20 Items", note: "Logit Bivariado Controlado", noteEn: "Covariate-Adjusted Logit" }
     ],
     outcome: "A Decomposição de Shapley sobre o Pseudo-$R^2$ de McFadden avaliou todos os $2^3 = 8$ submodelos possíveis e resgatou a partição justa de variância a $100\\%$ ($55{,}0\\%$ Pull, $37{,}3\\%$ Mooring e $7{,}6\\%$ Push), enquanto a Key Driver Analysis bivariada controlada por demografia isolou os Odds Ratios puros por $+1\\,\\text{DP}$ sem distorção por multicolinearidade.",
     outcomeEn: "McFadden Pseudo-$R^2$ Shapley Decomposition evaluated all $2^3 = 8$ submodels, restoring a $100\\%$ fair variance partition ($55.0\\%$ Pull, $37.3\\%$ Mooring, $7.6\\%$ Push), while demographic-controlled bivariate Key Driver Analysis isolated pure odds ratios per $+1\\,\\text{SD}$ without collinearity distortion.",
@@ -553,7 +569,8 @@ export const projects: Project[] = [
         layout: "image-three-blocks",
         title: "Forest Plot de Key Drivers: Odds Ratios Descontaminados por Covariáveis (N=500)",
         titleEn: "Key Drivers Forest Plot: Covariate-Adjusted Odds Ratios (N=500)",
-        imagePath: "/images/colinearidade_forest_plot.png",
+        imagePath: "/images/collinearity_forest_plot_en.svg",
+        imagePathPt: "/images/colinearidade_forest_plot.png",
         textBlocks: [
           {
             title: "🎯 Resgate da Força Pura por Item",

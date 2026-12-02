@@ -14,8 +14,8 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
       institution: "Universidade Federal de Goiás (UFG)",
       periodPt: "2025 – 2026",
       periodEn: "2025 – 2026",
-      descPt: "Especialização avançada com ênfase em modelagem de texto como dado, arquiteturas neurais e pipelines de dados não estruturados. Investigação e desenvolvimento de projeto de conclusão focado na decomposição de latência e otimização computacional em sistemas RAG (Retrieval-Augmented Generation).",
-      descEn: "Advanced specialization focusing on text-as-data modeling, neural architectures, and unstructured data pipelines. Capstone project investigating latency decomposition and computational optimization in Retrieval-Augmented Generation (RAG) systems.",
+      descPt: "Especialização em processamento de linguagem natural e inteligência artificial. No trabalho de conclusão, realizado em coautoria com Larissa Nepomuceno Costa Marinho, são comparadas estratégias de preparação e recuperação de documentos e os seus efeitos na qualidade e eficiência de sistemas RAG (Retrieval-Augmented Generation).",
+      descEn: "Postgraduate specialization in natural language processing and artificial intelligence. The capstone project, co-authored with Larissa Nepomuceno Costa Marinho, compares document preparation and retrieval strategies and their effects on the quality and efficiency of Retrieval-Augmented Generation (RAG) systems.",
       documentPt: "/files/tcc-eficiencia-rag-pt.pdf",
       documentEn: "/files/tcc-rag-efficiency-en.pdf"
     },
@@ -66,18 +66,26 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
                 </span>
               </div>
               <h1 className="text-3xl md:text-4xl font-extrabold text-wine tracking-tight font-serif mt-1 text-center md:text-left">
-                Vanessa Schemes
+                Vanessa Schemes Pinto
               </h1>
               <p className="text-xs md:text-sm font-semibold text-olive italic mt-1 font-serif text-center md:text-left">
-                Senior Statistician — Experimentation & Quantitative Modeling
+                Quantitative Researcher | Data Scientist | Consumer Insights
               </p>
             </div>
 
             <p className="text-xs md:text-sm text-txt-muted leading-relaxed text-center md:text-left">
               {lang === "pt"
-                ? "Estatística com mais de 4 anos de experiência em pesquisa quantitativa de produto e consumidor. Sólida base quantitativa e computacional, especializada em modelos de alta explicabilidade para suporte à tomada de decisão estratégica. Atuo como líder técnica em frentes quantitativas, traduzindo incertezas de produto e estratégia comercial em testes controlados, validação empírica de hipóteses e sistemas prescritivos de decisão."
-                : "Senior Statistician with 4+ years of experience in quantitative product and consumer research. Strong quantitative and computational background, specializing in high-explainability models for strategic decision support. I serve as technical lead in quantitative initiatives, translating product and commercial uncertainty into controlled tests, empirical hypothesis validation, and prescriptive decision systems."}
+                ? "Sou formada em Estatística, investigadora quantitativa e data scientist, com mais de quatro anos de experiência. Lidero projetos de investigação e modelação estatística para apoiar decisões de produto, preço e estratégia. Trabalhei em estudos ligados a marcas de tecnologia com presença internacional, como a VAIO, apoiando decisões sobre produtos e preferências dos consumidores."
+                : "I have a degree in Statistics and work as a quantitative researcher and data scientist, with over four years of experience. I lead research and statistical modelling projects that support product, pricing and strategy decisions. I have worked on studies involving international technology brands such as VAIO, supporting decisions on products and consumer preferences."}
             </p>
+            <p className="text-xs md:text-sm text-txt-muted leading-relaxed text-center md:text-left">
+              {lang === "pt"
+                ? "Desenvolvo ferramentas analíticas para explorar cenários e tenho formação pós-graduada em Processamento de Linguagem Natural (NLP), com investigação académica em coautoria sobre a qualidade e eficiência de sistemas RAG."
+                : "I develop analytical tools to explore scenarios and have postgraduate training in Natural Language Processing (NLP), including co-authored academic research on the quality and efficiency of RAG systems."}
+            </p>
+            <a href="#experience" onClick={() => window.dispatchEvent(new Event("show-professional-studies"))} className="inline-flex rounded-lg border border-wine/40 px-4 py-2 text-xs font-bold text-wine hover:bg-wine hover:text-white transition-soft">
+              {lang === "pt" ? "Ver projetos" : "View projects"}
+            </a>
           </div>
 
           {/* Core Specializations with SVGs */}
@@ -91,12 +99,12 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-txt-main leading-tight">
-                  End-to-End Ownership
+                  {lang === "pt" ? "Investigação quantitativa" : "Quantitative Research"}
                 </h4>
                 <p className="text-[10px] md:text-xs text-txt-muted leading-normal mt-0.5">
                   {lang === "pt"
-                    ? "Atuação autônoma desde o alinhamento da incerteza de negócio até a arquitetura do modelo, auditoria de dados e entrega da ferramenta final."
-                    : "Autonomous execution from business problem scoping to model architecture, data auditing, and final tool delivery."}
+                    ? "Da definição das perguntas ao desenho de estudos, análise e comunicação de resultados, com autonomia metodológica e colaboração em equipa."
+                    : "From framing questions to study design, analysis and communication of results, combining methodological autonomy with teamwork."}
                 </p>
               </div>
             </div>
@@ -113,12 +121,12 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-txt-main leading-tight">
-                  {lang === "pt" ? "Modelagem de Alta Explicabilidade (Glass-Box)" : "High-Explainability Modeling (Glass-Box)"}
+                  {lang === "pt" ? "Estatística aplicada" : "Applied Statistics"}
                 </h4>
                 <p className="text-[10px] md:text-xs text-txt-muted leading-normal mt-0.5">
                   {lang === "pt"
-                    ? "Modelos transparentes e estruturados (GLM, decomposição de Shapley, classes latentes) que explicam o porquê dos fenômenos, eliminando o risco de caixas-pretas em decisões críticas."
-                    : "Transparent, structured models (GLM, Shapley decomposition, latent classes) explaining the underlying mechanics of phenomena, eliminating black-box risks in critical decisions."}
+                    ? "Modelação estatística e análise de preferências, com atenção à interpretabilidade, aos pressupostos e à incerteza."
+                    : "Statistical modelling and preference analysis, with attention to interpretability, assumptions and uncertainty."}
                 </p>
               </div>
             </div>
@@ -132,12 +140,12 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-txt-main leading-tight">
-                  {lang === "pt" ? "Rigor Metodológico" : "Methodological Rigor"}
+                  {lang === "pt" ? "Produto e consumidores" : "Product & Consumer Insights"}
                 </h4>
                 <p className="text-[10px] md:text-xs text-txt-muted leading-normal mt-0.5">
                   {lang === "pt"
-                    ? "Desenho amostral robusto, controle de vieses e inferência causal estrita para decisões que não toleram falsos positivos."
-                    : "Robust sample design, bias control, and strict causal inference for decisions that cannot afford false positives."}
+                    ? "Investigação quantitativa e qualitativa para avaliar produtos e apoiar decisões."
+                    : "Quantitative and qualitative research to evaluate products and support decisions."}
                 </p>
               </div>
             </div>
@@ -273,12 +281,12 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>{lang === "pt" ? "Portugal • UE" : "Portugal • EU"}</span>
+              <span>Portugal</span>
             </div>
             <p className="text-txt-muted text-[10px] md:text-[11px] leading-snug text-center sm:text-left">
               {lang === "pt"
-                ? "Autorização de residência e pleno direito de trabalho em Portugal / UE (sem necessidade de patrocínio de visto • NIF e NISS ativos)."
-                : "Residence permit & full right to work in Portugal / EU (no visa sponsorship required • Active NIF and NISS)."}
+                ? "Autorização para residir e trabalhar em Portugal. NIF e NISS ativos."
+                : "Authorised to live and work in Portugal. Active tax and social security numbers (NIF and NISS)."}
             </p>
           </div>
         </div>

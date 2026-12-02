@@ -21,7 +21,7 @@ export const MathText: React.FC<MathTextProps> = ({
 
   const renderedContent = useMemo(() => {
     // Match $$block math$$ or $inline math$
-    const regex = /\$\$([\s\S]+?)\$\$|\$([^\$\n]+?)\$/g;
+    const regex = /\$\$([\s\S]+?)\$\$|(?<!R)\$([^\$\n]+?)(?<!R)\$/g;
     const elements: React.ReactNode[] = [];
     let lastIndex = 0;
     let match: RegExpExecArray | null;

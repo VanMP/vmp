@@ -1,5 +1,6 @@
 export type StackItem = {
   name: string;
+  nameEn?: string;
   category: "Python" | "R" | "Aquisição de Dados" | "Visualização";
   categoryEn: "Python" | "R" | "Data Acquisition" | "Visualization";
   note: string;
@@ -12,57 +13,58 @@ export const stackItems: StackItem[] = [
     name: "Python",
     category: "Python",
     categoryEn: "Python",
-    note: "Linguagem central para análise estatística, desenvolvimento de pipelines analíticos, modelagem preditiva e automação de fluxos quantitativos.",
-    noteEn: "Core language for statistical analysis, analytical pipelines, predictive modeling, and quantitative workflow automation."
+    note: "Análise estatística, pipelines analíticos, modelação preditiva e automação.",
+    noteEn: "Statistical analysis, analytical pipelines, predictive modelling and automation."
   },
   {
     name: "Pandas",
     category: "Python",
     categoryEn: "Python",
-    note: "Manipulação, limpeza, estruturação e transformação tabular de dados em larga escala com foco em eficiência e reprodutibilidade.",
-    noteEn: "Large-scale tabular data manipulation, cleaning, structuring, and transformation focused on efficiency and reproducibility."
+    note: "Limpeza, estruturação e transformação reprodutível de dados tabulares.",
+    noteEn: "Reproducible cleaning, structuring and transformation of tabular data."
   },
   {
     name: "NumPy & SciPy",
     category: "Python",
     categoryEn: "Python",
-    note: "Computação científica, álgebra linear matricial, distribuições de probabilidade e otimização numérica não-linear (L-BFGS-B, SLSQP).",
-    noteEn: "Scientific computing, matrix linear algebra, probability distributions, and constrained non-linear numerical optimization."
+    note: "Computação científica, álgebra linear, distribuições e otimização não linear (L-BFGS-B, SLSQP).",
+    noteEn: "Scientific computing, linear algebra, distributions and non-linear optimisation (L-BFGS-B, SLSQP)."
   },
   {
     name: "Scikit-learn",
     category: "Python",
     categoryEn: "Python",
-    note: "Modelagem preditiva supervisionada e não-supervisionada, pipelines de validação cruzada, métricas de avaliação e calibração de probabilidades.",
-    noteEn: "Supervised and unsupervised predictive modeling, cross-validation pipelines, evaluation metrics, and probability calibration."
+    note: "Modelação supervisionada e não supervisionada, validação cruzada, métricas e calibração.",
+    noteEn: "Supervised and unsupervised modelling, cross-validation, metrics and calibration."
   },
   {
     name: "Statsmodels",
     category: "Python",
     categoryEn: "Python",
-    note: "Modelagem econométrica e inferência estatística rigorosa: regressões lineares e logísticas (GLM), testes de hipóteses e diagnósticos de colinearidade.",
-    noteEn: "Econometric modeling and rigorous statistical inference: GLMs, logistic regressions, hypothesis testing, and collinearity diagnostics."
+    note: "Regressões lineares e logísticas (GLM), testes de hipóteses e diagnóstico de colinearidade.",
+    noteEn: "Linear and logistic regression (GLM), hypothesis tests and collinearity diagnostics."
   },
   {
     name: "Prophet",
     category: "Python",
     categoryEn: "Python",
-    note: "Modelagem e projeção de séries temporais com decomposição aditiva de tendência, múltiplos padrões sazonais e impacto de feriados/eventos.",
-    noteEn: "Time series forecasting with additive trend decomposition, multi-period seasonality, and holiday/event impact modeling."
+    note: "Previsão de séries temporais com tendência, sazonalidade e efeitos de feriados ou eventos.",
+    noteEn: "Time series forecasting with trend, seasonality and holiday or event effects."
   },
   {
     name: "PLN (Processamento de Texto)",
+    nameEn: "NLP (Text Processing)",
     category: "Python",
     categoryEn: "Python",
-    note: "Processamento de Linguagem Natural: extração de entidades (NER), embeddings semânticos, tokenização, regex e mineração de texto não estruturado.",
-    noteEn: "Natural Language Processing: named entity recognition (NER), semantic embeddings, tokenization, regex, and unstructured text mining."
+    note: "Processamento de texto: entidades (NER), embeddings semânticos, tokenização, regex e mineração de texto.",
+    noteEn: "Text processing: named entities (NER), semantic embeddings, tokenisation, regex and text mining."
   },
   {
     name: "PyMC / Stan",
     category: "Python",
     categoryEn: "Python",
-    note: "Modelagem estatística bayesiana, amostragem MCMC (NUTS), estimativa de distribuições a posteriori e quantificação formal de incerteza em decisões críticas.",
-    noteEn: "Bayesian statistical modeling, MCMC sampling (NUTS), posterior parameter estimation, and formal uncertainty quantification for critical decision-making."
+    note: "Modelação bayesiana, amostragem MCMC (NUTS), distribuições posteriores e incerteza.",
+    noteEn: "Bayesian modelling, MCMC sampling (NUTS), posterior distributions and uncertainty."
   },
 
   // R
@@ -70,36 +72,36 @@ export const stackItems: StackItem[] = [
     name: "R",
     category: "R",
     categoryEn: "R",
-    note: "Ambiente de computação estatística especializado para inferência rigorosa, delineamento experimental, bioestatística e testes de hipóteses.",
-    noteEn: "Specialized statistical computing environment for rigorous inference, experimental design, biostatistics, and hypothesis testing."
+    note: "Computação estatística para inferência, desenho experimental, bioestatística e testes de hipóteses.",
+    noteEn: "Statistical computing for inference, experimental design, biostatistics and hypothesis tests."
   },
   {
     name: "Tidyverse",
     category: "R",
     categoryEn: "R",
-    note: "Ecossistema moderno para manipulação e estruturação consistente de dados (dplyr, tidyr, purrr) com pipelines funcionais reprodutíveis.",
-    noteEn: "Modern ecosystem for expressive data manipulation, transformation, and reproducible research (dplyr, tidyr, purrr)."
+    note: "Manipulação e estruturação de dados com pipelines reprodutíveis (dplyr, tidyr, purrr).",
+    noteEn: "Data manipulation and structuring with reproducible pipelines (dplyr, tidyr, purrr)."
   },
   {
     name: "ggplot2",
     category: "R",
     categoryEn: "R",
-    note: "Implementação da Gramática dos Gráficos para diagnóstico visual aprofundado de modelos, dispersão multivariada e gráficos de publicação.",
-    noteEn: "Grammar of Graphics implementation for in-depth model diagnostics, multivariate distributions, and publication-ready graphics."
+    note: "Gramática dos Gráficos para diagnóstico visual, dispersão multivariada e gráficos de publicação.",
+    noteEn: "Grammar of Graphics for visual diagnostics, multivariate distributions and publication-ready charts."
   },
   {
     name: "lme4 & Survival",
     category: "R",
     categoryEn: "R",
-    note: "Modelos lineares e generalizados de efeitos mistos (hierárquicos/multinível) e análise de sobrevivência e tempo até o evento (Kaplan-Meier, Cox).",
-    noteEn: "Linear and generalized mixed-effects models (hierarchical/multilevel) and survival analysis (Kaplan-Meier, Cox proportional hazards)."
+    note: "Modelos de efeitos mistos hierárquicos e análise de sobrevivência (Kaplan-Meier, Cox).",
+    noteEn: "Hierarchical mixed-effects models and survival analysis (Kaplan-Meier, Cox)."
   },
   {
     name: "Forecast & Fable",
     category: "R",
     categoryEn: "R",
-    note: "Estruturas especializadas para análise de séries temporais: modelos ARIMA/SARIMAX, suavização exponencial (ETS) e decomposição estrutural.",
-    noteEn: "Specialized time series forecasting frameworks: ARIMA/SARIMAX, exponential smoothing (ETS), and structural decomposition."
+    note: "Séries temporais com ARIMA/SARIMAX, suavização exponencial (ETS) e decomposição estrutural.",
+    noteEn: "Time series with ARIMA/SARIMAX, exponential smoothing (ETS) and structural decomposition."
   },
 
   // Aquisição de Dados
@@ -107,29 +109,30 @@ export const stackItems: StackItem[] = [
     name: "SQL",
     category: "Aquisição de Dados",
     categoryEn: "Data Acquisition",
-    note: "Construção de consultas analíticas avançadas (Window Functions, CTEs, agregações complexas e joins) em bancos transacionais e analíticos.",
-    noteEn: "Advanced analytical querying (Window Functions, CTEs, complex aggregations, and joins) across transactional and analytical databases."
+    note: "Consultas analíticas com Window Functions, CTEs, agregações e joins em bases transacionais e analíticas.",
+    noteEn: "Analytical queries with Window Functions, CTEs, aggregations and joins across transactional and analytical databases."
   },
   {
     name: "Snowflake",
     category: "Aquisição de Dados",
     categoryEn: "Data Acquisition",
-    note: "Data warehouse em nuvem para armazenamento corporativo, consultas analíticas concorrentes de alto desempenho e separação de storage e compute.",
-    noteEn: "Cloud enterprise data warehouse for high-concurrency analytical queries, scalable storage, and decoupled compute architectures."
+    note: "Data warehouse em cloud para consultas analíticas, com armazenamento e computação separados.",
+    noteEn: "Cloud data warehouse for analytical queries, with separated storage and compute."
   },
   {
     name: "Google BigQuery",
     category: "Aquisição de Dados",
     categoryEn: "Data Acquisition",
-    note: "Plataforma de data warehouse serverless para processamento distribuído (OLAP) e análise massiva de dados em escala de petabytes via SQL.",
-    noteEn: "Serverless cloud data warehouse for distributed analytical processing (OLAP) and petabyte-scale data analysis using SQL."
+    note: "Data warehouse serverless para análise SQL e processamento distribuído (OLAP).",
+    noteEn: "Serverless data warehouse for SQL analysis and distributed processing (OLAP)."
   },
   {
     name: "Bancos Não Estruturados",
+    nameEn: "Unstructured Databases",
     category: "Aquisição de Dados",
     categoryEn: "Data Acquisition",
-    note: "Ingestão, modelagem e extração de dados semiestruturados e não estruturados (documentos JSON, logs e NoSQL) para pipelines analíticos.",
-    noteEn: "Ingestion, modeling, and extraction of semi-structured and unstructured data (JSON documents, logs, NoSQL) for analytical pipelines."
+    note: "Ingestão e extração de dados semiestruturados e não estruturados (JSON, logs e NoSQL).",
+    noteEn: "Ingestion and extraction of semi-structured and unstructured data (JSON, logs and NoSQL)."
   },
 
   // Visualização
@@ -137,21 +140,21 @@ export const stackItems: StackItem[] = [
     name: "Power BI",
     category: "Visualização",
     categoryEn: "Visualization",
-    note: "Modelagem dimensional de dados (Star Schema), cálculo de métricas em DAX e desenvolvimento de relatórios executivos interativos para tomada de decisão.",
-    noteEn: "Dimensional data modeling (Star Schema), DAX metrics, and interactive executive reporting for strategic decision-making."
+    note: "Modelação dimensional (Star Schema), métricas DAX e relatórios interativos.",
+    noteEn: "Dimensional modelling (Star Schema), DAX metrics and interactive reports."
   },
   {
     name: "Tableau",
     category: "Visualização",
     categoryEn: "Visualization",
-    note: "Exploração visual de dados complexos, criação de painéis analíticos dinâmicos e comunicação de métricas estratégicas para liderança.",
-    noteEn: "Visual data exploration, interactive business dashboards, and dynamic communication of strategic performance metrics."
+    note: "Exploração visual, dashboards analíticos e comunicação de métricas.",
+    noteEn: "Visual exploration, analytical dashboards and communication of metrics."
   },
   {
     name: "Streamlit",
     category: "Visualização",
     categoryEn: "Visualization",
-    note: "Construção de aplicações analíticas e simuladores interativos (precificação, cenários de negócio e modelos quantitativos) para tomada de decisão.",
-    noteEn: "Development of interactive analytical web applications and business simulators (pricing, scenario planning, and quantitative models) for decision-making."
+    note: "Aplicações analíticas e simuladores interativos de preços, cenários e modelos quantitativos.",
+    noteEn: "Interactive analytical applications and simulators for pricing, scenarios and quantitative models."
   }
 ];

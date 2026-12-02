@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Quantification Executive Report</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            margin: 0;
+            padding: 30px 20px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 40px;
+        }
+        .header {
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 26px;
+            color: #1a1a1a;
+        }
+        .header p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .section-title {
+            font-size: 20px;
+            margin: 40px 0 20px 0;
+            color: #212529;
+            border-left: 4px solid #58641D;
+            padding-left: 12px;
+        }
+        .plot-container {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        table.stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        table.stats-table th {
+            background-color: #f1f3f5;
+            color: #495057;
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+        table.stats-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        table.stats-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        .theme-card {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .theme-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .theme-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #1a1a1a;
+        }
+        .theme-pct {
+            color: #6c757d;
+            font-size: 15px;
+            font-weight: normal;
+        }
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .quotes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .quote-box {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 16px;
+            border: 1px solid #f1f3f5;
+        }
+        .quote-box h4 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            color: #495057;
+        }
+        .quote-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .quote-box li {
+            margin-bottom: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #343a40;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #adb5bd;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Semantic Quantification Executive Report</h1>
+            <p>Total Text Fragments Analysed: <strong>1,190</strong> | Exported from the Semantic Quantifier</p>
+        </div>
+
+        <h2 class="section-title">🗺️ Spatial Projection of Opinions</h2><p>The source comments and classification labels in hover details are in Portuguese.</p>
+        <div class="plot-container">
+            <iframe src="/reports/semantic-quantifier-plot-en.html" title="3D Spatial Projection of Opinions" style="height:700px;width:100%;border:0" loading="lazy"></iframe>
+        </div>
+
+        <h2 class="section-title">📈 Consolidated Prevalence Table (%)</h2>
+        <table class="stats-table">
+            <thead>
+                <tr>
+                    <th style="text-align: center; width: 80px;">ID</th>
+                    <th>Semantic Theme</th>
+                    <th style="text-align: right;">Fragments (Sample)</th>
+                    <th style="text-align: right;">Estimated Volume (Actual)</th>
+                    <th style="text-align: right;">Actual Prevalence (%)</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            <tr>
+                <td style="text-align: center;"><span class="badge" style="background-color: #CC892B;">#1</span></td>
+                <td style="font-weight: 600;">Praise for the mayor</td>
+                <td style="text-align: right;">325</td>
+                <td style="text-align: right;">325.0</td>
+                <td style="text-align: right; font-weight: 700; color: #1a1a1a;">27.3%</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center;"><span class="badge" style="background-color: #722F37;">#2</span></td>
+                <td style="font-weight: 600;">Infrastructure complaints</td>
+                <td style="text-align: right;">269</td>
+                <td style="text-align: right;">269.0</td>
+                <td style="text-align: right; font-weight: 700; color: #1a1a1a;">22.6%</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center;"><span class="badge" style="background-color: #80142B;">#3</span></td>
+                <td style="font-weight: 600;">Noise - Unrelated comments</td>
+                <td style="text-align: right;">180</td>
+                <td style="text-align: right;">180.0</td>
+                <td style="text-align: right; font-weight: 700; color: #1a1a1a;">15.1%</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center;"><span class="badge" style="background-color: #58641D;">#4</span></td>
+                <td style="font-weight: 600;">Criticism of corruption and inefficiency</td>
+                <td style="text-align: right;">176</td>
+                <td style="text-align: right;">176.0</td>
+                <td style="text-align: right; font-weight: 700; color: #1a1a1a;">14.8%</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center;"><span class="badge" style="background-color: #B8533C;">#5</span></td>
+                <td style="font-weight: 600;">Unsatisfactory public health clinic service</td>
+                <td style="text-align: right;">133</td>
+                <td style="text-align: right;">133.0</td>
+                <td style="text-align: right; font-weight: 700; color: #1a1a1a;">11.2%</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center;"><span class="badge" style="background-color: #A0522D;">#6</span></td>
+                <td style="font-weight: 600;">Failures in public education</td>
+                <td style="text-align: right;">69</td>
+                <td style="text-align: right;">69.0</td>
+                <td style="text-align: right; font-weight: 700; color: #1a1a1a;">5.8%</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center;"><span class="badge" style="background-color: #856D4D;">#7</span></td>
+                <td style="font-weight: 600;">Inadequate public lighting</td>
+                <td style="text-align: right;">38</td>
+                <td style="text-align: right;">38.0</td>
+                <td style="text-align: right; font-weight: 700; color: #1a1a1a;">3.2%</td>
+            </tr>
+
+            </tbody>
+        </table>
+
+        <h2 class="section-title">💬 Details and Representative Statements by Theme</h2>
+        <p>Statements below are English translations of the original Portuguese comments.</p>
+
+        <div class="theme-card" style="border-left: 6px solid #CC892B;">
+            <div class="theme-header">
+                <span class="badge" style="background-color: #CC892B;">#1</span>
+                <h3>Praise for the mayor <span class="theme-pct">(27.3%)</span></h3>
+            </div>
+            <div class="quote-box">
+                <h4>🎯 Representative Central Statements (Highest Statistical Certainty)</h4>
+                <ul>
+                    <li>"This mayor is the best the municipality has ever had!"</li><li>"He did what no one else dared to do, and I believe in him"</li><li>"Whoever works for the people gets my vote!"</li><li>"I regret voting for him before, but now I know he is on the right track"</li><li>"It was a pleasure to see the infrastructure improve so much!"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="theme-card" style="border-left: 6px solid #722F37;">
+            <div class="theme-header">
+                <span class="badge" style="background-color: #722F37;">#2</span>
+                <h3>Infrastructure complaints <span class="theme-pct">(22.6%)</span></h3>
+            </div>
+            <div class="quote-box">
+                <h4>🎯 Representative Central Statements (Highest Statistical Certainty)</h4>
+                <ul>
+                    <li>"Not enough places at the municipal daycare, and classrooms without air conditioning"</li><li>"Paulista Avenue needs a complete overhaul"</li><li>"Not enough places at the municipal daycare, and classrooms without air conditioning."</li><li>"The city is no longer safe for its citizens"</li><li>"President Vargas Highway needs repairs"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="theme-card" style="border-left: 6px solid #80142B;">
+            <div class="theme-header">
+                <span class="badge" style="background-color: #80142B;">#3</span>
+                <h3>Noise - Unrelated comments <span class="theme-pct">(15.1%)</span></h3>
+            </div>
+            <div class="quote-box">
+                <h4>🎯 Representative Central Statements (Highest Statistical Certainty)</h4>
+                <ul>
+                    <li>"My daughter turns 5 today; it is a very special day"</li><li>"She told me this very funny story 😄"</li><li>"She takes 30 minutes to answer, it is a joke!"</li><li>"What do you think of that? A beautiful morning!"</li><li>"I am so proud of my cat, he is so cute 😻"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="theme-card" style="border-left: 6px solid #58641D;">
+            <div class="theme-header">
+                <span class="badge" style="background-color: #58641D;">#4</span>
+                <h3>Criticism of corruption and inefficiency <span class="theme-pct">(14.8%)</span></h3>
+            </div>
+            <div class="quote-box">
+                <h4>🎯 Representative Central Statements (Highest Statistical Certainty)</h4>
+                <ul>
+                    <li>"No one is innocent, everyone knows what is happening"</li><li>"No one here cares about people’s lives"</li><li>"They are always busy, they never have time."</li><li>"This administration did what few people have dared to do until now"</li><li>"This administration did what few people have dared to do until now"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="theme-card" style="border-left: 6px solid #B8533C;">
+            <div class="theme-header">
+                <span class="badge" style="background-color: #B8533C;">#5</span>
+                <h3>Unsatisfactory public health clinic service <span class="theme-pct">(11.2%)</span></h3>
+            </div>
+            <div class="quote-box">
+                <h4>🎯 Representative Central Statements (Highest Statistical Certainty)</h4>
+                <ul>
+                    <li>"No one knew what illness I had, and they did not help"</li><li>"I arrived at the public health clinic at 5 a.m. and there was no doctor or medicine"</li><li>"Today I spent 4 hours at the public health clinic and could not speak to the doctor"</li><li>"Today I did not have time to go to the public health clinic"</li><li>"I have to go to a private hospital because there is no public doctor"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="theme-card" style="border-left: 6px solid #A0522D;">
+            <div class="theme-header">
+                <span class="badge" style="background-color: #A0522D;">#6</span>
+                <h3>Failures in public education <span class="theme-pct">(5.8%)</span></h3>
+            </div>
+            <div class="quote-box">
+                <h4>🎯 Representative Central Statements (Highest Statistical Certainty)</h4>
+                <ul>
+                    <li>"Too many classes, children are tired and do not learn"</li><li>"No attention is paid to primary education in the neighbourhood!"</li><li>"There is no place here for pupils with special needs"</li><li>"Are we expected to educate children in schools that are falling apart?"</li><li>"More staff are needed in the public school."</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="theme-card" style="border-left: 6px solid #856D4D;">
+            <div class="theme-header">
+                <span class="badge" style="background-color: #856D4D;">#7</span>
+                <h3>Inadequate public lighting <span class="theme-pct">(3.2%)</span></h3>
+            </div>
+            <div class="quote-box">
+                <h4>🎯 Representative Central Statements (Highest Statistical Certainty)</h4>
+                <ul>
+                    <li>"It is bad when the streets are dark and unlit"</li><li>"A poorly lit public square means no one is safe"</li><li>"Street lighting is getting worse and worse"</li><li>"There are not enough properly lit streets in Rio"</li><li>"More lighting is needed to feel safe"</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="footer">
+            Report generated automatically by the Semantic Quantifier. Data and tables are optimised for text selection and direct copying to PowerPoint / Word.
+        </div>
+    </div>
+</body>
+</html>

@@ -17,6 +17,22 @@ export default function MainPortfolio({ initialLang = "pt" }: MainPortfolioProps
   const [lang, setLangState] = useState<"pt" | "en">(initialLang);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [marqueesPaused, setMarqueesPaused] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("vsmp_marquee_paused");
+      setMarqueesPaused(saved === null ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : saved === "true");
+    } catch {
+      setMarqueesPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+  }, []);
+
+  const toggleMarquees = () => {
+    const next = !marqueesPaused;
+    setMarqueesPaused(next);
+    try { localStorage.setItem("vsmp_marquee_paused", String(next)); } catch { /* storage unavailable */ }
+  };
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -24,13 +40,24 @@ export default function MainPortfolio({ initialLang = "pt" }: MainPortfolioProps
       const urlLang = params.get("lang")?.toLowerCase();
       const hashLang = window.location.hash.toLowerCase().replace("#", "");
 
-      if (urlLang === "en" || hashLang === "en") {
+      if (urlLang === "en" || (urlLang !== "pt" && hashLang === "en")) {
         setLangState("en");
       } else if (urlLang === "pt" || hashLang === "pt") {
         setLangState("pt");
       }
     }
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = lang === "en"
+      ? "Vanessa Schemes Martins Pinto : Statistics & Quantitative Modeling"
+      : "Vanessa Schemes Martins Pinto : Estatística e Experimentação";
+    const description = document.querySelector('meta[name="description"]');
+    description?.setAttribute("content", lang === "en"
+      ? "Portfolio of Vanessa Schemes Martins Pinto, featuring case studies in statistical experimentation, causal inference, discrete choice modeling, and text analytics."
+      : "Portfólio de Vanessa Schemes Martins Pinto, com casos de estudo em experimentação estatística, inferência causal, análise quantitativa, PLN e automação.");
+  }, [lang]);
 
   const handleSetLang = (newLang: "pt" | "en") => {
     setLangState(newLang);
@@ -55,9 +82,16 @@ export default function MainPortfolio({ initialLang = "pt" }: MainPortfolioProps
       <ProjectWorkbench lang={lang} />
       
       {/* Tri-band Knowledge Marquees (Aplicações, Métodos, Stacks) */}
-      <ApplicationsStrip lang={lang} />
-      <MethodsStrip lang={lang} />
-      <StackStrip lang={lang} />
+      <div className={marqueesPaused ? "marquees-paused" : ""}>
+        <div className="px-6 md:px-8 flex justify-end">
+          <button type="button" onClick={toggleMarquees} aria-pressed={marqueesPaused} className="text-xs text-wine border border-wine/40 rounded-lg px-3 py-1 hover:bg-frost">
+            {marqueesPaused ? (lang === "pt" ? "Retomar movimento" : "Resume scrolling") : (lang === "pt" ? "Pausar movimento" : "Pause scrolling")}
+          </button>
+        </div>
+        <ApplicationsStrip lang={lang} />
+        <MethodsStrip lang={lang} />
+        <StackStrip lang={lang} />
+      </div>
       <Footer 
         lang={lang} 
         onContactClick={() => setIsContactOpen(true)} 

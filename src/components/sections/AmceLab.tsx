@@ -1,0 +1,33 @@
+import React, { useState } from 'react';
+import { profiles, estimateAmce } from '../../data/syntheticAmce.mjs';
+type Language = 'pt' | 'en';
+type Attribute = 'price' | 'battery';
+const configs = {
+  price: { reference: 'low', comparison: 'high', other: 'battery', levels: ['standard', 'long'] },
+  battery: { reference: 'standard', comparison: 'long', other: 'price', levels: ['low', 'high'] },
+} as const;
+const labels = {
+  pt: { price: 'Preço', battery: 'Autonomia', low: 'Preço baixo', high: 'Preço alto', standard: 'Autonomia normal', long: 'Autonomia longa' },
+  en: { price: 'Price', battery: 'Battery life', low: 'Low price', high: 'High price', standard: 'Standard battery life', long: 'Long battery life' },
+};
+export default function AmceLab({ lang }: { lang: Language }) {
+  const [attribute, setAttribute] = useState<Attribute>('price');
+  const pt = lang === 'pt';
+  const cfg = configs[attribute];
+  const result = estimateAmce(profiles, attribute, cfg.reference, cfg.comparison, cfg.other, cfg.levels);
+  const format = (v: number) => new Intl.NumberFormat(pt ? 'pt-PT' : 'en-GB', { maximumFractionDigits: 2 }).format(v);
+  const label = (v: keyof typeof labels.pt) => labels[lang][v];
+  return <section aria-labelledby="amce-title" className="mt-6 rounded-2xl border border-border-soft bg-surface/40 p-4 md:p-5 text-txt-muted">
+    <div className="flex gap-2 flex-wrap mb-3"><span className="text-[10px] uppercase tracking-wider font-bold font-mono text-olive">{pt ? 'Laboratório independente' : 'Independent laboratory'}</span><span className="rounded-full bg-wine/10 px-2 py-1 text-[10px] font-bold text-wine">{pt ? 'Dados sintéticos' : 'Synthetic data'}</span></div>
+    <h3 id="amce-title" className="font-serif text-base md:text-lg font-bold text-wine">{pt ? 'AMCE: como um atributo altera a escolha?' : 'AMCE: how does an attribute change choice?'}</h3>
+    <p className="mt-2 text-xs md:text-sm leading-relaxed">{pt ? 'Exercício independente inspirado na análise de preferências. O desenho, os dados e os resultados foram criados para esta demonstração; não reproduzem o estudo profissional nem demonstram a implementação original.' : 'An independent exercise inspired by preference analysis. The design, data and results were created for this demonstration; they do not reproduce the professional study or establish its original implementation.'}</p>
+    <div className="mt-4 grid sm:grid-cols-3 gap-2 text-xs">{(pt ? [['Desenho','2 atributos × 2 níveis'],['Dados','160 perfis fictícios'],['Atribuição','40 observações por combinação']] : [['Design','2 attributes × 2 levels'],['Data','160 fictional profiles'],['Allocation','40 observations per combination']]).map(([a,b])=><div key={a} className="rounded-xl border border-border-soft p-3"><strong className="text-txt-main">{a}</strong><br />{b}</div>)}</div>
+    <p className="mt-3 text-xs leading-relaxed">{pt ? 'Cada observação representa uma escolha binária fictícia de um perfil. As quatro combinações são equilibradas e recebem o mesmo peso; os dados foram construídos, não recolhidos num inquérito.' : 'Each observation represents a fictional binary choice of a profile. The four combinations are balanced and equally weighted; the data were constructed, not collected in a survey.'}</p>
+    <div role="group" aria-label={pt ? 'Atributo a analisar' : 'Attribute to analyse'} className="flex flex-wrap gap-2 mt-4">{(['price','battery'] as const).map(a=><button type="button" key={a} aria-pressed={a===attribute} onClick={()=>setAttribute(a)} className={`rounded-full border px-3 py-2 text-xs font-bold ${a===attribute ? 'bg-wine text-white border-wine' : 'border-border-soft text-txt-main'}`}>{label(a)}</button>)}</div>
+    <p className="mt-4 text-xs">{pt ? 'Comparação' : 'Comparison'}: <strong className="text-txt-main">{label(cfg.comparison)} − {label(cfg.reference)}</strong></p>
+    <div className="mt-3 rounded-xl border border-border-soft p-4"><span className="text-xs font-bold text-txt-main">AMCE</span><p className="mt-1 text-xl font-bold text-wine">{result.estimate >= 0 ? '+' : ''}{format(result.estimate*100)} pp</p><p className="mt-1 text-xs leading-relaxed">{pt ? `Diferença média na proporção de escolha, em pontos percentuais, para ${label(cfg.comparison).toLowerCase()} face a ${label(cfg.reference).toLowerCase()}, com peso igual para os níveis do outro atributo.` : `Average difference in choice proportion, in percentage points, for ${label(cfg.comparison).toLowerCase()} versus ${label(cfg.reference).toLowerCase()}, with equal weight for the other attribute’s levels.`}</p></div>
+    <div className="overflow-x-auto mt-4"><table className="w-full text-xs text-left border-collapse"><caption className="text-left font-bold text-txt-main mb-2">{pt ? 'Cálculo por nível do outro atributo' : 'Calculation by level of the other attribute'}</caption><thead><tr className="border-b border-border-soft"><th scope="col" className="py-2 pr-2">{label(cfg.other)}</th><th scope="col" className="py-2 pr-2">{pt ? 'Referência' : 'Reference'}</th><th scope="col" className="py-2 pr-2">{pt ? 'Comparação' : 'Comparison'}</th><th scope="col" className="py-2">Δ</th></tr></thead><tbody>{result.strata.map(s=><tr key={s.level} className="border-b border-border-soft/50"><th scope="row" className="py-2 pr-2">{label(s.level)}</th><td className="py-2 pr-2">{format(s.reference*100)}% ({Math.round(s.reference*s.referenceN)}/{s.referenceN})</td><td className="py-2 pr-2">{format(s.comparison*100)}% ({Math.round(s.comparison*s.comparisonN)}/{s.comparisonN})</td><td className="py-2">{s.difference>=0?'+':''}{format(s.difference*100)} pp</td></tr>)}</tbody></table></div>
+    <p className="mt-3 text-xs leading-relaxed">{pt ? 'Estimativa = média das diferenças entre níveis do atributo, calculadas separadamente para cada nível do outro atributo. Um efeito positivo indica maior escolha no exemplo, não uma recomendação de preço.' : 'Estimate = average of the differences between attribute levels, calculated separately for each level of the other attribute. A positive effect indicates higher choice in the example, not a pricing recommendation.'}</p>
+    <p className="mt-3 text-xs leading-relaxed">{pt ? 'Num estudo real, a interpretação depende da aleatorização, distribuição dos atributos, alternativas e desenho amostral. Não há intervalos de confiança aqui: estes dados foram construídos para ilustrar o cálculo e não permitem inferência para uma população.' : 'In a real study, interpretation depends on randomisation, attribute distributions, alternatives and sampling design. No confidence intervals are shown: these data were constructed to illustrate the calculation and cannot support population inference.'}</p>
+  </section>;
+}

@@ -70,7 +70,7 @@ export default function ContactModal({ isOpen, onClose, lang = "pt" }: ContactMo
         setMessage("");
       } else {
         setStatus("error");
-        setErrorMessage(result.message || (lang === "pt" ? "Ocorreu um erro ao enviar." : "An error occurred while sending."));
+        setErrorMessage(lang === "pt" ? "Não foi possível enviar a mensagem pelo formulário." : "The message could not be sent using the form.");
       }
     } catch (error) {
       setStatus("error");
@@ -241,6 +241,7 @@ export default function ContactModal({ isOpen, onClose, lang = "pt" }: ContactMo
               {status === "error" && (
                 <div className="p-3 bg-wine/10 border border-wine/20 text-wine rounded-lg text-xs font-semibold animate-fadeIn">
                   {errorMessage}
+                  <p className="mt-2 font-normal">{lang === "pt" ? "Pode contactar diretamente por email: " : "You can contact me directly by email: "}<a className="underline break-all" href="mailto:vanessa.smartinsp@gmail.com">vanessa.smartinsp@gmail.com</a></p>
                 </div>
               )}
 
