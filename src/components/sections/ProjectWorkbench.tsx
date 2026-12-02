@@ -175,15 +175,19 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
 
   useEffect(() => {
     const showStudies = () => setActiveDrawer("studies");
-    const showStudiesForAnchor = () => {
+    const showProjects = () => setActiveDrawer("projects");
+    const syncDrawerForAnchor = () => {
       if (window.location.hash === "#experience") showStudies();
+      if (window.location.hash === "#projects") showProjects();
     };
-    showStudiesForAnchor();
-    window.addEventListener("hashchange", showStudiesForAnchor);
+    syncDrawerForAnchor();
+    window.addEventListener("hashchange", syncDrawerForAnchor);
     window.addEventListener("show-professional-studies", showStudies);
+    window.addEventListener("show-technical-projects", showProjects);
     return () => {
-      window.removeEventListener("hashchange", showStudiesForAnchor);
+      window.removeEventListener("hashchange", syncDrawerForAnchor);
       window.removeEventListener("show-professional-studies", showStudies);
+      window.removeEventListener("show-technical-projects", showProjects);
     };
   }, []);
   const [imageZoom, setImageZoom] = useState(1);
@@ -681,9 +685,9 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex-1 sm:flex-none px-3 py-1 bg-[#4E5F2A] hover:bg-[#5C5E26] text-[#FAF6EF] font-sans rounded-lg font-bold text-[10px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
-                                        title={activeProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Tradução parcial; partes permanecem em português" : "Partial translation; some content remains in Portuguese") : (lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English")}
+                                        title={lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English"}
                                       >
-                                        <span>🇺🇸</span> {activeProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Notebook EN parcial" : "Notebook EN partial") : (lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)")} ↗
+                                        <span>🇺🇸</span> {lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)"} ↗
                                       </a>
                                     )}
                                   </div>
@@ -1205,9 +1209,9 @@ export default function ProjectWorkbench({ lang = "pt" }: ProjectWorkbenchProps)
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex-1 text-center py-1.5 bg-[#4E5F2A] hover:bg-[#5C5E26] !text-[#FAF6EF] font-sans rounded-lg font-bold text-[10.5px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
-                                title={currentProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Tradução parcial; partes permanecem em português" : "Partial translation; some content remains in Portuguese") : (lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English")}
+                                title={lang === "pt" ? "Abrir Notebook em Inglês" : "Open Notebook in English"}
                               >
-                                <span>🇺🇸</span> {currentProject.notebookEn.includes("treatment_of_extreme_collinearity") ? (lang === "pt" ? "Notebook EN parcial" : "Notebook EN partial") : (lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)")} ↗
+                                <span>🇺🇸</span> {lang === "pt" ? "Ver Notebook (EN)" : "View Notebook (EN)"} ↗
                               </a>
                             )}
                           </div>

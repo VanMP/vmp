@@ -66,7 +66,7 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
                 </span>
               </div>
               <h1 className="text-3xl md:text-4xl font-extrabold text-wine tracking-tight font-serif mt-1 text-center md:text-left">
-                Vanessa Schemes Pinto
+                Vanessa Schemes Martins Pinto
               </h1>
               <p className="text-xs md:text-sm font-semibold text-olive italic mt-1 font-serif text-center md:text-left">
                 Quantitative Researcher | Data Scientist | Consumer Insights
@@ -83,7 +83,7 @@ export default function FormationBlock({ lang = "pt" }: FormationBlockProps) {
                 ? "Desenvolvo ferramentas analíticas para explorar cenários e tenho formação pós-graduada em Processamento de Linguagem Natural (NLP), com investigação académica em coautoria sobre a qualidade e eficiência de sistemas RAG."
                 : "I develop analytical tools to explore scenarios and have postgraduate training in Natural Language Processing (NLP), including co-authored academic research on the quality and efficiency of RAG systems."}
             </p>
-            <a href="#experience" onClick={() => window.dispatchEvent(new Event("show-professional-studies"))} className="inline-flex rounded-lg border border-wine/40 px-4 py-2 text-xs font-bold text-wine hover:bg-wine hover:text-white transition-soft">
+            <a href="#projects" onClick={() => window.dispatchEvent(new Event("show-technical-projects"))} className="inline-flex rounded-lg border border-wine/40 px-4 py-2 text-xs font-bold text-wine hover:bg-wine hover:text-white transition-soft">
               {lang === "pt" ? "Ver projetos" : "View projects"}
             </a>
           </div>

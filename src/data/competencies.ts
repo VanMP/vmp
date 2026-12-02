@@ -77,7 +77,8 @@ export const competencies: Competency[] = [
       "Sequential Testing & Continuous Monitoring without Alpha Inflation",
       "Statistical Power Analysis, MDE (Minimum Detectable Effect) & Sample Sizing"
     ],
-    relatedProjectIds: ["bayesian-promotions"]
+    relatedProjectIds: ["bayesian-promotions"],
+    relatedStudyIds: ["product-choice"]
   },
   {
     id: "pricing-demand-portfolio",
@@ -180,8 +181,7 @@ export const competencies: Competency[] = [
       "Structural Equation Modeling (SEM for Satisfaction Constructs)",
       "Transition Chains & Latent State Models (Engagement Cycle)"
     ],
-    relatedProjectIds: ["collinearity-suppression-ppm"],
-    relatedStudyIds: ["product-beta"]
+    relatedProjectIds: ["collinearity-suppression-ppm"]
   },
   {
     id: "marketing-science-brand-attribution",
@@ -235,7 +235,8 @@ export const competencies: Competency[] = [
       "Generalized Additive Models (GAM)",
       "Structural Equation Modeling (SEM)"
     ],
-    relatedProjectIds: ["collinearity-suppression-ppm"]
+    relatedProjectIds: ["collinearity-suppression-ppm"],
+    relatedStudyIds: ["product-choice", "concept-evaluation"]
   },
   {
     id: "time-series-structural-forecasting",
@@ -439,7 +440,8 @@ export const competencies: Competency[] = [
       "Inverse Probability Weighting (IPW)",
       "Formal Tests for Homoskedasticity, Residual Normality & Functional Linearity"
     ],
-    relatedProjectIds: ["collinearity-suppression-ppm", "bayesian-promotions"]
+    relatedProjectIds: ["collinearity-suppression-ppm", "bayesian-promotions"],
+    relatedStudyIds: ["concept-evaluation", "product-choice"]
   }
 ];
 

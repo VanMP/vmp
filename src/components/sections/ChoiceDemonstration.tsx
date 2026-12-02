@@ -13,7 +13,7 @@ export default function ChoiceDemonstration({ lang }: { lang: Language }) {
     <section aria-labelledby="choice-demo-title" className="mt-6 rounded-2xl border border-border-soft bg-surface/40 p-4 md:p-5">
       <div className="flex flex-wrap gap-2 items-center mb-3">
         <span className="text-[10px] uppercase tracking-wider font-bold font-mono text-olive">{pt ? 'Demonstração interativa' : 'Interactive demonstration'}</span>
-        <span className="rounded-full bg-wine/10 px-2 py-1 text-[10px] font-bold text-wine">{pt ? 'Dados sintéticos' : 'Synthetic data'}</span>
+        <span className="rounded-full bg-wine/10 px-2 py-1 text-[10px] font-bold text-wine">{pt ? 'Dados descaracterizados' : 'Anonymized data'}</span>
       </div>
       <h3 id="choice-demo-title" className="font-serif text-base md:text-lg font-bold text-wine">{pt ? 'O que muda quando surge uma alternativa?' : 'What changes when an alternative is introduced?'}</h3>
       <p className="mt-2 text-xs md:text-sm text-txt-muted leading-relaxed">{pt ? 'Uma experiência ilustrativa inspirada na comparação de cenários do estudo. Todas as escolhas abaixo são fictícias e não reproduzem resultados comerciais.' : 'An illustrative exercise inspired by the study’s scenario comparison. Every choice below is fictional and does not reproduce commercial results.'}</p>

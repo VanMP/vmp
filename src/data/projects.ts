@@ -407,7 +407,6 @@ export const projects: Project[] = [
         titleEn: "Latent Class Segmentation & Willingness to Pay (WTP)",
         imagePath: "/images/conjoint_wtp_segment.png",
         imagePathPt: "/images/conjoint_wtp_segment_pt.svg",
-        imageNotePt: "A figura indica valores em USD. Os rótulos de tamanho repetem-se na imagem original; subsistem divergências entre versões dos resultados, ainda em investigação.",
         textBlocks: [
           {
             title: "👥 2 Segmentos Comportamentais Claros",

@@ -1,7 +1,7 @@
 import React from "react";
 import ChoiceDemonstration from "./ChoiceDemonstration";
 import AmceLab from "./AmceLab";
-import { ConceptDemonstration, BetaDemonstration } from "./StudyDemonstrations";
+import { ConceptDemonstration } from "./StudyDemonstrations";
 
 type Language = "pt" | "en";
 
@@ -47,27 +47,6 @@ export const professionalStudies = [
       deliverable: "A report summarising preferences, audience profiles and personalisation opportunities to support concept and communications assessment.",
       limit: "The responses describe stated preferences; they do not demonstrate launch outcomes."
     }
-  },
-  {
-    id: "product-beta",
-    pt: {
-      title: "Teste beta e experiência de utilização",
-      summary: "Investigação com utilizadores para avaliar a experiência de um produto em desenvolvimento e identificar oportunidades de melhoria.",
-      challenge: "Compreender como as primeiras impressões evoluem com a utilização e identificar dificuldades antes do lançamento.",
-      role: "Participação no recrutamento, na construção do questionário de entrevista, na realização e análise das entrevistas e na elaboração do relatório, em colaboração com a equipa.",
-      approach: "Recolha de primeiras impressões, utilização livre no quotidiano e tarefas guiadas com questionários, complementadas por entrevistas qualitativas em diferentes momentos. O relatório reuniu avaliações, comentários e problemas observados por funcionalidade.",
-      deliverable: "Síntese de pontos fortes, dificuldades e recomendações para apoiar a revisão do produto e a sua comunicação.",
-      limit: "Estudo exploratório em beta, com um grupo pequeno de participantes; os resultados não estimam a prevalência dos problemas na população nem demonstram efeitos causais."
-    },
-    en: {
-      title: "Beta testing and user experience",
-      summary: "User research to evaluate the experience of a product in development and identify opportunities for improvement.",
-      challenge: "Understand how first impressions evolve with use and identify difficulties before launch.",
-      role: "Contributed to recruitment, the interview questionnaire, conducting and analysing interviews, and preparing the report with the team.",
-      approach: "First impressions, free use in daily life and guided tasks with questionnaires, complemented by qualitative interviews at different stages. The report brought together ratings, comments and observed issues by feature.",
-      deliverable: "A synthesis of strengths, difficulties and recommendations to support product review and communications.",
-      limit: "An exploratory beta study with a small group of participants; the findings do not estimate population prevalence or establish causal effects."
-    }
   }
 ];
 
@@ -99,7 +78,6 @@ export default function ProfessionalExperience({ lang, selectedId }: { lang: Lan
             </article>
             {item.id === "product-choice" && <><ChoiceDemonstration lang={lang} /><AmceLab lang={lang} /></>}
             {item.id === "concept-evaluation" && <ConceptDemonstration lang={lang} />}
-            {item.id === "product-beta" && <BetaDemonstration lang={lang} />}
       </div>
       <p className="text-[11px] text-txt-muted mt-3 leading-relaxed text-center">
         {lang === "pt" ? "Resumos profissionais com detalhes comerciais omitidos." : "Professional summaries with commercial details omitted."}
